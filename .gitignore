@@ -1,0 +1,25 @@
+# ── 키 (NF2003) ── 커밋되면 폐기하고 다시 발급받아야 한다.
+.env
+.streamlit/secrets.toml
+
+# ── 가상환경 ──
+.venv/
+venv/
+
+# ── 파이썬 ──
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ── 실행하면 다시 만들어지는 것 ──
+# Vector DB (색인 스크립트로 다시 만든다)
+data/chroma/
+# 위키 수집 캐시 (질문하면 다시 수집된다)
+data/cache/
+
+# ── 편집기 · OS ──
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
