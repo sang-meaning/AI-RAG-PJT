@@ -19,6 +19,15 @@ CACHE_DIR = DATA_DIR / "cache"      # 위키 수집 캐시 (NF2002, 형상관리
 WIKI_SEARCH_CACHE = CACHE_DIR / "wiki_search.json"   # 검색어 → 후보 목록
 WIKI_PAGE_CACHE_DIR = CACHE_DIR / "wiki_pages"       # 문서 본문 (문서 하나당 파일 하나)
 
+# ── LLM · 임베딩 (SSAFY GMS — OpenAI와 같은 모양의 API) ──
+GMS_BASE_URL = "https://gms.ssafy.io/gmsapi/api.openai.com/v1/"
+CHAT_MODEL = "gpt-5.4-nano"                    # 수업 실습과 같은 모델
+EMBEDDING_MODEL = "text-embedding-3-small"
+
+# ── Vector DB 컬렉션 (F2002 · F2005) ───────────────────
+META_COLLECTION = "car_meta"        # 항목 메타데이터 — 항목 1건 = 청크 1개, 청크 ID = 항목 ID
+DOCS_COLLECTION = "car_docs"        # 외부 문서(위키 등) 청크 — 청크 ID = "항목ID:문서ID:순번"
+
 # ── 공공데이터포털 — 한국에너지공단 자동차 표시연비 목록 조회 서비스 ──
 CAREFF_URL = "https://apis.data.go.kr/B553530/CAREFF/CAREFF_LIST"
 CAREFF_PAGE_SIZE = 100              # 이 API는 한 번에 최대 100건만 돌려준다. (1000을 요청해도 100건)
