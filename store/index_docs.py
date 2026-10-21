@@ -1,0 +1,125 @@
+"""외부 문서 색인 (RAG 2) — 수집한 본문을 청킹해 car_docs 컬렉션에 넣는다. (F2005)
+
+    index_document(item, doc, query)   본문 1건을 청크로 나눠 색인하고, 넣은 청크 수를 돌려준다
+    indexed_titles(item_id)            이 차에 대해 이미 색인한 문서 제목들
+    collected_queries(item_id)         이 차에 대해 이미 수집한 검색어들 (NF2002)
+    remember_queries(item_id, 검색어)   수집을 마친 검색어를 기록한다
+
+청크 규칙
+    크기 · 중복 길이는 config.CHUNK_SIZE / CHUNK_OVERLAP 에서 바꾼다. (코드에 숫자를 쓰지 않는다)
+    소제목(## 1세대)과 빈 줄을 먼저 경계로 삼아, 문단이 가능한 한 통째로 한 청크에 들어가게 한다.
+    청크 ID = "항목ID:문서ID:순번"   예) hyundai_avante:100069:3
+        → 두 차가 같은 문서(예: 하이브리드 자동차)를 수집해도 서로 덮어쓰지 않는다.
+        → 같은 차가 같은 문서를 다시 넣으면 덮어쓰기만 일어난다.
+    청크마다 문서 제목 · 원문 URL · 관련 항목을 메타데이터로 저장한다. (근거 표시 — F2008)
+
+수집한 검색어 기록은 data/cache/collected.json 에 둔다.
+Vector DB(data/chroma)를 지웠는데 기록만 남아 있으면 수집을 건너뛰게 되므로,
+그 차의 청크가 0건이면 기록도 없는 것으로 본다.
+"""
+
+import json
+from datetime import datetime
+from functools import lru_cache
+
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+import config
+from store.vectorstore import get_store
+
+
+@lru_cache(maxsize=1)
+def get_splitter() -> RecursiveCharacterTextSplitter:
+    return RecursiveCharacterTextSplitter(
+        chunk_size=config.CHUNK_SIZE,
+        chunk_overlap=config.CHUNK_OVERLAP,
+        separators=["\n## ", "\n\n", "\n", ". ", " ", ""],
+    )
+
+
+def _collection():
+    return get_store(config.DOCS_COLLECTION)._collection
+
+
+# ── 이미 색인한 것 ────────────────────────────────────
+def indexed_titles(item_id: str) -> set[str]:
+    got = _collection().get(where={"item_id": item_id}, include=["metadatas"])
+    return {meta["doc_title"] for meta in got["metadatas"]}
+
+
+def item_chunk_count(item_id: str) -> int:
+    return len(_collection().get(where={"item_id": item_id}, include=[])["ids"])
+
+
+def _read_registry() -> dict:
+    try:
+        with open(config.COLLECTED_REGISTRY, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
+def collected_queries(item_id: str) -> set[str]:
+    if item_chunk_count(item_id) == 0:
+        return set()
+    return set(_read_registry().get(item_id, []))
+
+
+def _write_registry(registry: dict) -> None:
+    config.COLLECTED_REGISTRY.parent.mkdir(parents=True, exist_ok=True)
+    with open(config.COLLECTED_REGISTRY, "w", encoding="utf-8") as f:
+        json.dump(registry, f, ensure_ascii=False, indent=1)
+
+
+def remember_queries(item_id: str, queries: list[str]) -> None:
+    registry = _read_registry()
+    registry[item_id] = sorted(set(registry.get(item_id, [])) | set(queries))
+    _write_registry(registry)
+
+
+def reset_item(item_id: str) -> int:
+    """이 차의 문서 청크와 수집 기록을 지운다. 프롬프트 · 청크 설정을 바꿔 다시 비교할 때 쓴다.
+
+    위키 본문 캐시(data/cache/wiki_pages)는 남기므로 다시 수집해도 위키 요청은 늘지 않는다.
+    지운 청크 수를 돌려준다.
+    """
+    ids = _collection().get(where={"item_id": item_id}, include=[])["ids"]
+    if ids:
+        _collection().delete(ids=ids)
+    registry = _read_registry()
+    registry.pop(item_id, None)
+    _write_registry(registry)
+    return len(ids)
+
+
+# ── 색인 ─────────────────────────────────────────────
+def index_document(item: dict, doc: dict, query: str, max_len: int | None = None) -> int:
+    """본문 1건을 청킹해 car_docs 에 넣는다. 넣은 청크 수를 돌려준다.
+
+    max_len 을 주면 앞에서부터 그 길이까지만 색인한다. (선택한 차 자체 문서는 자르지 않는다 — F2004)
+    """
+    text = doc["text"][:max_len] if max_len else doc["text"]
+    chunks = get_splitter().split_text(text)
+    if not chunks:
+        return 0
+
+    collected_at = datetime.now().isoformat(timespec="seconds")
+    ids, texts, metas = [], [], []
+    for i, chunk in enumerate(chunks):
+        ids.append(f"{item['item_id']}:{doc['pageid']}:{i}")
+        # 청크 앞에 문서 제목을 붙인다. "1세대는 …"처럼 주어가 빠진 청크도 무엇에 대한 내용인지 검색에 걸리게.
+        texts.append(f"[{doc['title']}]\n{chunk}")
+        metas.append({
+            "item_id": item["item_id"],          # 검색 범위를 이 차로 좁히는 필터 (F2006)
+            "item_title": item["title"],
+            "doc_id": str(doc["pageid"]),
+            "doc_title": doc["title"],
+            "url": doc["url"],
+            "source": doc.get("source", "kowiki"),
+            "query": query,
+            "chunk_index": i,
+            "collected_at": collected_at,
+        })
+
+    get_store(config.DOCS_COLLECTION).add_texts(texts=texts, metadatas=metas, ids=ids)
+    return len(chunks)

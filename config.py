@@ -28,6 +28,16 @@ EMBEDDING_MODEL = "text-embedding-3-small"
 META_COLLECTION = "car_meta"        # 항목 메타데이터 — 항목 1건 = 청크 1개, 청크 ID = 항목 ID
 DOCS_COLLECTION = "car_docs"        # 외부 문서(위키 등) 청크 — 청크 ID = "항목ID:문서ID:순번"
 
+# ── 문서 준비 (RAG 2 — 프롬프트 1 · 2) ───────────────────
+MAX_QUERIES = 3                     # 프롬프트 1이 뽑는 검색어 최대 수
+MAX_SELECTED_DOCS = 3               # 프롬프트 2가 고르는 문서 최대 수 (선택한 차 자체 문서는 따로 항상 포함)
+WIKI_MAX_TEXT_LEN = 30000           # 고른 문서 하나에서 색인할 최대 글자 수 (아주 긴 문서의 임베딩 비용 제한)
+COLLECTED_REGISTRY = DATA_DIR / "cache" / "collected.json"   # 항목별로 이미 수집한 검색어 (NF2002)
+
+# ── 청킹 · 검색 (명세서 2.5 — 바꿔 가며 근거가 어떻게 달라지는지 비교한다) ──
+CHUNK_SIZE = 1000                   # 청크 크기(글자)
+CHUNK_OVERLAP = 200                 # 청크끼리 겹치는 길이(글자) — 문장이 경계에서 잘려도 앞뒤 맥락이 남는다
+
 # ── 공공데이터포털 — 한국에너지공단 자동차 표시연비 목록 조회 서비스 ──
 CAREFF_URL = "https://apis.data.go.kr/B553530/CAREFF/CAREFF_LIST"
 CAREFF_PAGE_SIZE = 100              # 이 API는 한 번에 최대 100건만 돌려준다. (1000을 요청해도 100건)

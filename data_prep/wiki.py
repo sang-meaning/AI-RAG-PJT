@@ -167,17 +167,19 @@ def search(query: str, limit: int = config.WIKI_SEARCH_LIMIT) -> list[dict]:
     return results
 
 
-def fetch(title: str) -> dict | None:
-    """문서 제목으로 본문 전체를 받는다. 없는 문서이거나 너무 짧으면 None.
+def fetch(title: str, min_len: int = config.WIKI_MIN_TEXT_LEN) -> dict | None:
+    """문서 제목으로 본문 전체를 받는다. 없는 문서이거나 min_len 보다 짧으면 None.
 
     리다이렉트는 따라간다. 예) "BMW 3시리즈" → "BMW 3 시리즈"
+    선택한 차 자체의 문서는 길이와 상관없이 색인해야 하므로(F2004) 호출하는 쪽에서 min_len=0 을 준다.
     """
     title = title.strip()
     path = _page_cache_path(title)
     cached = _read_json(path, None)
     if cached is not None:
         stats["cache"] += 1
-        return cached or None          # 없는 문서였다는 것도 캐시한다 ({} 로 저장)
+        # 없는 문서였다는 것도 캐시한다 ({} 로 저장). 길이 기준은 캐시와 상관없이 매번 적용한다.
+        return cached if cached and len(cached["text"]) >= min_len else None
 
     data = _get({
         "action": "query",
@@ -191,7 +193,7 @@ def fetch(title: str) -> dict | None:
     page = pages[0] if pages else {}
     text = clean_text(page.get("extract", ""))
 
-    if page.get("missing") or len(text) < config.WIKI_MIN_TEXT_LEN:
+    if page.get("missing") or not text:
         _write_json(path, {})
         return None
 
@@ -204,7 +206,7 @@ def fetch(title: str) -> dict | None:
         "collected_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
     }
     _write_json(path, doc)
-    return doc
+    return doc if len(text) >= min_len else None
 
 
 # ── 맛보기 ───────────────────────────────────────────
