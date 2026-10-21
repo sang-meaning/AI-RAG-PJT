@@ -1,0 +1,46 @@
+"""프로젝트 설정 — 바꿔 가며 비교할 값은 모두 여기에 둔다.
+
+키는 여기에 쓰지 않는다. 키는 .env 에서 읽는다. (NF2003)
+    GMS_KEY · WIKI_CONTACT · DATA_GO_KR_KEY
+
+청크 크기 · 중복 길이 · Top-k 처럼 근거 품질에 영향을 주는 값은
+코드가 아니라 이 파일에서 바꾼다. (F2005 · F2006 · 명세서 2.5 검색 설정 설계)
+"""
+
+from pathlib import Path
+
+# ── 경로 ─────────────────────────────────────────────
+ROOT_DIR = Path(__file__).resolve().parent
+DATA_DIR = ROOT_DIR / "data"
+RAW_DIR = DATA_DIR / "raw"          # 외부 API 원본 응답 (가공 전 그대로)
+ITEMS_DIR = DATA_DIR / "items"      # 항목 메타데이터 (모델 단위로 묶은 결과)
+CHROMA_DIR = DATA_DIR / "chroma"    # Vector DB (다시 만들 수 있으므로 형상관리 제외)
+CACHE_DIR = DATA_DIR / "cache"      # 위키 수집 캐시 (NF2002, 형상관리 제외)
+
+# ── 공공데이터포털 — 한국에너지공단 자동차 표시연비 목록 조회 서비스 ──
+CAREFF_URL = "https://apis.data.go.kr/B553530/CAREFF/CAREFF_LIST"
+CAREFF_PAGE_SIZE = 100              # 이 API는 한 번에 최대 100건만 돌려준다. (1000을 요청해도 100건)
+CAREFF_RAW_PATH = RAW_DIR / "careff.json"
+
+# ── 외부 API 호출 예절 (NF2006) ─────────────────────────
+REQUEST_TIMEOUT = 30                # 응답 대기 시간(초). 공공데이터포털은 가끔 몇십 초씩 늦다.
+REQUEST_RETRIES = 3                 # 실패하면 다시 시도할 횟수
+REQUEST_RETRY_WAIT = 2.0            # 다시 시도하기 전 기다리는 시간(초). 시도마다 배로 늘린다.
+REQUEST_INTERVAL = 0.3              # 연속 호출 사이 쉬는 시간(초)
+
+# ── 출처와 이용 조건 (NF2007) ───────────────────────────
+# 화면 · README · 근거 표시에서 같은 문구를 쓰도록 여기 한 곳에 둔다.
+SOURCES = {
+    "kea_careff": {
+        "name": "한국에너지공단 자동차 표시연비 목록 조회 서비스",
+        "provider": "한국에너지공단",
+        "url": "https://www.data.go.kr/data/15139827/openapi.do",
+        "license": "공공데이터포털 이용허락범위 제한 없음",
+    },
+    "kowiki": {
+        "name": "한국어 위키백과",
+        "provider": "위키미디어 재단",
+        "url": "https://ko.wikipedia.org/",
+        "license": "CC BY-SA 4.0 (출처 표시 · 동일조건 변경허락)",
+    },
+}
