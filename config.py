@@ -16,11 +16,22 @@ RAW_DIR = DATA_DIR / "raw"          # 외부 API 원본 응답 (가공 전 그�
 ITEMS_DIR = DATA_DIR / "items"      # 항목 메타데이터 (모델 단위로 묶은 결과)
 CHROMA_DIR = DATA_DIR / "chroma"    # Vector DB (다시 만들 수 있으므로 형상관리 제외)
 CACHE_DIR = DATA_DIR / "cache"      # 위키 수집 캐시 (NF2002, 형상관리 제외)
+WIKI_SEARCH_CACHE = CACHE_DIR / "wiki_search.json"   # 검색어 → 후보 목록
+WIKI_PAGE_CACHE_DIR = CACHE_DIR / "wiki_pages"       # 문서 본문 (문서 하나당 파일 하나)
 
 # ── 공공데이터포털 — 한국에너지공단 자동차 표시연비 목록 조회 서비스 ──
 CAREFF_URL = "https://apis.data.go.kr/B553530/CAREFF/CAREFF_LIST"
 CAREFF_PAGE_SIZE = 100              # 이 API는 한 번에 최대 100건만 돌려준다. (1000을 요청해도 100건)
 CAREFF_RAW_PATH = RAW_DIR / "careff.json"
+
+# ── 한국어 위키백과 (MediaWiki API) ─────────────────────
+WIKI_API_URL = "https://ko.wikipedia.org/w/api.php"
+WIKI_PAGE_URL = "https://ko.wikipedia.org/wiki/"
+WIKI_APP_NAME = "CarLab/0.1"        # User-Agent 앞부분. 연락처(WIKI_CONTACT)는 .env 에서 붙인다. (영문만)
+WIKI_SEARCH_LIMIT = 5               # 검색어 하나당 가져올 후보 문서 수 (프롬프트 2가 이 중에서 고른다)
+WIKI_MIN_TEXT_LEN = 200             # 본문이 이보다 짧으면 색인할 가치가 없다고 보고 버린다
+# 본문에서 이 제목 이후는 근거로 쓸 내용이 없다. (각주 · 링크 목록)
+WIKI_CUT_SECTIONS = ["각주", "주석", "참고 문헌", "참고문헌", "같이 보기", "외부 링크", "출처"]
 
 # ── 외부 API 호출 예절 (NF2006) ─────────────────────────
 REQUEST_TIMEOUT = 30                # 응답 대기 시간(초). 공공데이터포털은 가끔 몇십 초씩 늦다.
