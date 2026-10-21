@@ -1,0 +1,197 @@
+﻿item_id,brand,model,origin,body_type,comp_nm,pattern,kowiki_title
+hyundai_avante,현대,아반떼,국산,세단,^현대$,^아반떼,현대 아반떼
+hyundai_sonata,현대,쏘나타,국산,세단,^현대$,^쏘나타,현대 쏘나타
+hyundai_grandeur,현대,그랜저,국산,세단,^현대$,^그랜저,현대 그랜저
+hyundai_aslan,현대,아슬란,국산,세단,^현대$,^아슬란,현대 아슬란
+hyundai_accent,현대,엑센트,국산,세단,^현대$,^엑센트,현대 엑센트
+hyundai_i30,현대,i30,국산,해치백,^현대$,^i30,현대 i30
+hyundai_veloster,현대,벨로스터,국산,해치백,^현대$,^벨로스터,현대 벨로스터
+hyundai_ioniq,현대,아이오닉,국산,해치백,^현대$,^아이오닉(?!\s*[56]),현대 아이오닉
+hyundai_ioniq5,현대,아이오닉 5,국산,SUV,^현대$,^아이오닉\s*5,아이오닉 5
+hyundai_ioniq6,현대,아이오닉 6,국산,세단,^현대$,^아이오닉\s*6,아이오닉 6
+hyundai_kona,현대,코나,국산,SUV,^현대$,^코나,현대 코나
+hyundai_venue,현대,베뉴,국산,SUV,^현대$,^베뉴,현대 베뉴
+hyundai_tucson,현대,투싼,국산,SUV,^현대$,^투싼,현대 투싼
+hyundai_santafe,현대,싼타페,국산,SUV,^현대$,^싼타페,현대 싼타페
+hyundai_palisade,현대,팰리세이드,국산,SUV,^현대$,^팰리세이드,현대 팰리세이드
+hyundai_casper,현대,캐스퍼,국산,SUV,^현대$,^캐스퍼,현대 캐스퍼
+hyundai_nexo,현대,넥쏘,국산,SUV,^현대$,^넥쏘,현대 넥쏘
+hyundai_staria,현대,스타리아,국산,MPV,^(현대|기아)$,^스타리아,현대 스타리아
+hyundai_grandstarex,현대,그랜드 스타렉스,국산,MPV,^현대$,^그랜드,현대 스타렉스
+hyundai_porter,현대,포터,국산,트럭,^현대$,^포터,현대 포터
+genesis_g70,제네시스,G70,국산,세단,^현대$,^G70,제네시스 G70
+genesis_g80,제네시스,G80,국산,세단,^현대$,^G80,제네시스 G80
+genesis_g90,제네시스,G90,국산,세단,^현대$,^G90,제네시스 G90
+genesis_gv60,제네시스,GV60,국산,SUV,^현대$,^GV60,제네시스 GV60
+genesis_gv70,제네시스,GV70,국산,SUV,^현대$,^GV70,제네시스 GV70
+genesis_gv80,제네시스,GV80,국산,SUV,^현대$,^GV80,제네시스 GV80
+kia_k3,기아,K3,국산,세단,^기아$,^K3,기아 K3
+kia_k5,기아,K5,국산,세단,^기아$,^K5,기아 K5
+kia_k7,기아,K7,국산,세단,^기아$,^K7,기아 K7
+kia_k8,기아,K8,국산,세단,^기아$,^K8,기아 K8
+kia_k9,기아,K9,국산,세단,^기아$,^K9,기아 K9
+kia_morning,기아,모닝,국산,해치백,^기아$,^모닝,기아 모닝
+kia_ray,기아,레이,국산,MPV,^기아$,^레이,기아 레이
+kia_stonic,기아,스토닉,국산,SUV,^기아$,^스토닉,기아 스토닉
+kia_seltos,기아,셀토스,국산,SUV,^기아$,^셀토스,기아 셀토스
+kia_niro,기아,니로,국산,SUV,^기아$,^니로,기아 니로
+kia_soul,기아,쏘울,국산,SUV,^기아$,^쏘울,기아 쏘울
+kia_sportage,기아,스포티지,국산,SUV,^기아$,^스포티지,기아 스포티지
+kia_sorento,기아,쏘렌토,국산,SUV,^기아$,^쏘렌토,기아 쏘렌토
+kia_mohave,기아,모하비,국산,SUV,^기아$,^모하비,기아 모하비
+kia_carnival,기아,카니발,국산,MPV,^기아$,^카니발,기아 카니발
+kia_stinger,기아,스팅어,국산,세단,^기아$,^스팅어,기아 스팅어
+kia_ev3,기아,EV3,국산,SUV,^기아$,^EV3,기아 EV3
+kia_ev6,기아,EV6,국산,SUV,^기아$,^EV6,기아 EV6
+kia_ev9,기아,EV9,국산,SUV,^기아$,^EV9,기아 EV9
+kia_bongo,기아,봉고,국산,트럭,^기아$,^봉고,기아 봉고
+kgm_tivoli,KG모빌리티,티볼리,국산,SUV,^케이지모빌리티$,^티볼리,KGM 티볼리
+kgm_korando,KG모빌리티,코란도,국산,SUV,^케이지모빌리티$,^코란도,KGM 코란도
+kgm_torres,KG모빌리티,토레스,국산,SUV,^케이지모빌리티$,^토레스,KGM 토레스
+kgm_actyon,KG모빌리티,액티언,국산,SUV,^케이지모빌리티$,^액티언,KGM 액티언
+kgm_rexton,KG모빌리티,렉스턴,국산,SUV,^케이지모빌리티$,^(?:렉스턴(?!\s*스포츠)|G4),KGM 렉스턴
+kgm_rextonsports,KG모빌리티,렉스턴 스포츠,국산,픽업,^케이지모빌리티$,^렉스턴\s*스포츠,KGM 렉스턴 스포츠
+chevrolet_spark,쉐보레,스파크,국산,해치백,^(한국지엠|GM)$,^스파크,쉐보레 스파크
+chevrolet_trax,쉐보레,트랙스,국산,SUV,^(한국지엠|GM)$,^트랙스,쉐보레 트랙스
+chevrolet_trailblazer,쉐보레,트레일블레이저,국산,SUV,^(한국지엠|GM)$,^트레일블레이저,쉐보레 트레일블레이저
+chevrolet_malibu,쉐보레,말리부,국산,세단,^(한국지엠|GM)$,^말리부,쉐보레 말리부
+chevrolet_equinox,쉐보레,이쿼녹스,수입,SUV,^(한국지엠|GM)$,^CHEVROLET EQUINOX,쉐보레 이쿼녹스
+chevrolet_colorado,쉐보레,콜로라도,수입,픽업,^(한국지엠|GM)$,^CHEVROLET COLORADO,쉐보레 콜로라도
+chevrolet_bolt,쉐보레,볼트 EV,수입,해치백,^(한국지엠|GM)$,^CHEVROLET BOLT,쉐보레 볼트
+chevrolet_tahoe,쉐보레,타호,수입,SUV,^(한국지엠|GM)$,^CHEVROLET TAHOE,쉐보레 타호
+chevrolet_traverse,쉐보레,트래버스,수입,SUV,^(한국지엠|GM)$,^CHEVROLET TRAVERSE,쉐보레 트래버스
+chevrolet_camaro,쉐보레,카마로,수입,쿠페,^(한국지엠|GM)$,^(?:카마로|CHEVROLET CAMARO),쉐보레 카마로
+cadillac_escalade,캐딜락,에스컬레이드,수입,SUV,^(한국지엠|GM)$,^캐딜락\s*ESCALADE|^캐딜락\s*Escalade,캐딜락 에스컬레이드
+cadillac_ct6,캐딜락,CT6,수입,세단,^(한국지엠|GM)$,^캐딜락\s*CT6,캐딜락 CT6
+cadillac_ct5,캐딜락,CT5,수입,세단,^(한국지엠|GM)$,^캐딜락\s*CT5,캐딜락 CT5
+cadillac_xt5,캐딜락,XT5,수입,SUV,^(한국지엠|GM)$,^캐딜락\s*XT5,캐딜락 XT5
+cadillac_lyriq,캐딜락,리릭,수입,SUV,^(한국지엠|GM)$,^캐딜락\s*Lyriq,캐딜락 리릭
+renault_qm6,르노코리아,QM6,국산,SUV,^르노코리아,^QM6,르노 QM6
+renault_sm6,르노코리아,SM6,국산,세단,^르노코리아,^SM6,르노 SM6
+renault_arkana,르노코리아,아르카나(XM3),국산,SUV,^르노코리아,^(?:XM3|ARKANA),르노 아르카나
+renault_koleos,르노코리아,그랑 콜레오스,국산,SUV,^르노코리아,^콜레오스,르노 그랑 콜레오스
+tesla_model3,테슬라,모델 3,수입,세단,^테슬라,^Model 3\b,테슬라 모델 3
+tesla_models,테슬라,모델 S,수입,세단,^테슬라,^Model S\b,테슬라 모델 S
+tesla_modelx,테슬라,모델 X,수입,SUV,^테슬라,^Model X\b,테슬라 모델 X
+tesla_modely,테슬라,모델 Y,수입,SUV,^테슬라,^Model Y\b,테슬라 모델 Y
+toyota_camry,토요타,캠리,수입,세단,^토요타$,Camry,토요타 캠리
+toyota_rav4,토요타,RAV4,수입,SUV,^토요타$,RAV4,토요타 RAV4
+toyota_prius,토요타,프리우스,수입,해치백,^토요타$,Prius,토요타 프리우스
+toyota_sienna,토요타,시에나,수입,MPV,^토요타$,Sienna,토요타 시에나
+toyota_crown,토요타,크라운,수입,세단,^토요타$,(?i)crown,토요타 크라운
+toyota_highlander,토요타,하이랜더,수입,SUV,^토요타$,Highlander,토요타 하이랜더
+toyota_alphard,토요타,알파드,수입,MPV,^토요타$,Alphard,토요타 알파드
+toyota_gr86,토요타,GR86,수입,쿠페,^토요타$,GR86,토요타 86
+toyota_supra,토요타,GR 수프라,수입,쿠페,^토요타$,Supra,토요타 수프라
+lexus_es,렉서스,ES,수입,세단,^토요타$,^렉서스 ES,렉서스 ES
+lexus_ls,렉서스,LS,수입,세단,^토요타$,^렉서스 LS,렉서스 LS
+lexus_nx,렉서스,NX,수입,SUV,^토요타$,^렉서스 NX,렉서스 NX
+lexus_rx,렉서스,RX,수입,SUV,^토요타$,^렉서스 RX,렉서스 RX
+lexus_ux,렉서스,UX,수입,SUV,^토요타$,^렉서스 UX,렉서스 UX
+honda_crv,혼다,CR-V,수입,SUV,^혼다$,^CR-V,혼다 CR-V
+honda_accord,혼다,어코드,수입,세단,^혼다$,^ACCORD,혼다 어코드
+honda_odyssey,혼다,오딧세이,수입,MPV,^혼다$,^ODYSSEY,혼다 오딧세이
+honda_pilot,혼다,파일럿,수입,SUV,^혼다$,^PILOT,혼다 파일럿
+volvo_xc40,볼보,XC40,수입,SUV,^볼보$,^볼보 XC40,볼보 XC40
+volvo_xc60,볼보,XC60,수입,SUV,^볼보$,^볼보 XC60,볼보 XC60
+volvo_xc90,볼보,XC90,수입,SUV,^볼보$,^볼보 XC90,볼보 XC90
+volvo_s60,볼보,S60,수입,세단,^볼보$,^볼보 S60,볼보 S60
+volvo_s90,볼보,S90,수입,세단,^볼보$,^볼보 S90,볼보 S90
+volvo_v90,볼보,V90,수입,왜건,^볼보$,^볼보 V90,볼보 V90
+polestar_2,폴스타,폴스타 2,수입,세단,^폴스타$,^Polestar,폴스타 2
+vw_tiguan,폭스바겐,티구안,수입,SUV,^폭스바겐$,^Tiguan,폭스바겐 티구안
+vw_golf,폭스바겐,골프,수입,해치백,^폭스바겐$,^Golf,폭스바겐 골프
+vw_arteon,폭스바겐,아테온,수입,세단,^폭스바겐$,^Arteon,폭스바겐 아테온
+vw_id4,폭스바겐,ID.4,수입,SUV,^폭스바겐$,^ID\.4,폭스바겐 ID.4
+vw_jetta,폭스바겐,제타,수입,세단,^폭스바겐$,^Jetta,폭스바겐 제타
+vw_touareg,폭스바겐,투아렉,수입,SUV,^폭스바겐$,^Touareg,폭스바겐 투아렉
+ford_explorer,포드,익스플로러,수입,SUV,^포드$,^Explorer,포드 익스플로러
+ford_mustang,포드,머스탱,수입,쿠페,^포드$,^Mustang,포드 머스탱
+ford_bronco,포드,브롱코,수입,SUV,^포드$,^Bronco,포드 브롱코
+ford_expedition,포드,익스페디션,수입,SUV,^포드$,^Expedition,포드 익스페디션
+ford_ranger,포드,레인저,수입,픽업,^포드$,^Ranger,포드 레인저
+lincoln_aviator,링컨,에비에이터,수입,SUV,^포드$,^Lincoln Aviator,링컨 에비에이터
+lincoln_corsair,링컨,코세어,수입,SUV,^포드$,^Lincoln Corsair,링컨 코세어
+lincoln_nautilus,링컨,노틸러스,수입,SUV,^포드$,^Lincoln Nautilus,링컨 노틸러스
+lincoln_navigator,링컨,내비게이터,수입,SUV,^포드$,^Lincoln Navigator,링컨 내비게이터
+jeep_wrangler,지프,랭글러,수입,SUV,^크라이슬러$,랭글러,지프 랭글러
+jeep_grandcherokee,지프,그랜드 체로키,수입,SUV,^크라이슬러$,그랜드 체로키,지프 그랜드 체로키
+jeep_renegade,지프,레니게이드,수입,SUV,^크라이슬러$,레니게이드,지프 레니게이드
+jeep_compass,지프,컴패스,수입,SUV,^크라이슬러$,컴패스,지프 컴패스
+jeep_gladiator,지프,글래디에이터,수입,픽업,^크라이슬러$,글래디에이터,지프 글래디에이터
+peugeot_208,푸조,208,수입,해치백,^PSA,^Peugeot (?:New )?e?-?208(?!\d),푸조 208
+peugeot_2008,푸조,2008,수입,SUV,^PSA,^Peugeot (?:New )?e?-?2008(?!\d),푸조 2008
+peugeot_308,푸조,308,수입,해치백,^PSA,^Peugeot (?:New )?e?-?308(?!\d),푸조 308
+peugeot_3008,푸조,3008,수입,SUV,^PSA,^Peugeot (?:New )?e?-?3008(?!\d),푸조 3008
+peugeot_508,푸조,508,수입,세단,^PSA,^Peugeot (?:New )?e?-?508(?!\d),푸조 508
+peugeot_5008,푸조,5008,수입,SUV,^PSA,^Peugeot (?:New )?e?-?5008(?!\d),푸조 5008
+ds_ds7,DS,DS 7,수입,SUV,^PSA,^DS7,시트로엥 DS 7
+mini_countryman,MINI,컨트리맨,수입,SUV,^(MINI|BMW)$,^MINI.*Countryman,미니 컨트리맨
+mini_hatch,MINI,MINI 해치·클럽맨,수입,해치백,^(MINI|BMW)$,^MINI(?!.*Countryman),미니 (BMW)
+lr_rangerover,랜드로버,레인지로버,수입,SUV,^랜드로버$,^(?:더 뉴 )?레인지로버(?!\s*(?:벨라|이보크|스포츠)),랜드로버 레인지 로버
+lr_rrsport,랜드로버,레인지로버 스포츠,수입,SUV,^랜드로버$,^(?:더 뉴 )?레인지로버\s*스포츠,랜드로버 레인지 로버 스포츠
+lr_evoque,랜드로버,레인지로버 이보크,수입,SUV,^랜드로버$,레인지로버\s*이보크,랜드로버 레인지 로버 이보크
+lr_discovery,랜드로버,디스커버리,수입,SUV,^랜드로버$,^디스커버리(?!\s*스포츠),랜드로버 디스커버리
+lr_discoverysport,랜드로버,디스커버리 스포츠,수입,SUV,^랜드로버$,^디스커버리\s*스포츠,랜드로버 디스커버리 스포츠
+lr_defender,랜드로버,디펜더,수입,SUV,^랜드로버$,^디펜더,랜드로버 디펜더
+audi_a3,아우디,A3,수입,세단,^아우디$,^(?:A|S|RS\s?)3(?!\d)(?!\s*e-tron)(?!\s*Sportback e-tron),아우디 A3
+audi_a4,아우디,A4,수입,세단,^아우디$,^(?:A|S|RS\s?)4(?!\d)(?!\s*e-tron)(?!\s*Sportback e-tron),아우디 A4
+audi_a5,아우디,A5,수입,쿠페,^아우디$,^(?:A|S|RS\s?)5(?!\d)(?!\s*e-tron)(?!\s*Sportback e-tron),아우디 A5
+audi_a6,아우디,A6,수입,세단,^아우디$,^(?:A|S|RS\s?)6(?!\d)(?!\s*e-tron)(?!\s*Sportback e-tron),아우디 A6
+audi_a7,아우디,A7,수입,세단,^아우디$,^(?:A|S|RS\s?)7(?!\d)(?!\s*e-tron)(?!\s*Sportback e-tron),아우디 A7
+audi_a8,아우디,A8,수입,세단,^아우디$,^(?:A|S|RS\s?)8(?!\d)(?!\s*e-tron)(?!\s*Sportback e-tron),아우디 A8
+audi_q2,아우디,Q2,수입,SUV,^아우디$,^(?:Q|SQ|RS\s?Q)2(?!\d)(?!\s*e-tron)(?!\s*Sportback e-tron),아우디 Q2
+audi_q3,아우디,Q3,수입,SUV,^아우디$,^(?:Q|SQ|RS\s?Q)3(?!\d)(?!\s*e-tron)(?!\s*Sportback e-tron),아우디 Q3
+audi_q5,아우디,Q5,수입,SUV,^아우디$,^(?:Q|SQ|RS\s?Q)5(?!\d)(?!\s*e-tron)(?!\s*Sportback e-tron),아우디 Q5
+audi_q7,아우디,Q7,수입,SUV,^아우디$,^(?:Q|SQ|RS\s?Q)7(?!\d)(?!\s*e-tron)(?!\s*Sportback e-tron),아우디 Q7
+audi_q8,아우디,Q8,수입,SUV,^아우디$,^(?:Q|SQ|RS\s?Q)8(?!\d)(?!\s*e-tron)(?!\s*Sportback e-tron),아우디 Q8
+audi_q4etron,아우디,Q4 e-tron,수입,SUV,^아우디$,^Q4,아우디 Q4 e-트론
+audi_etron,아우디,e-tron,수입,SUV,^아우디$,^(?:e-tron(?!\s*GT)|Q8\s*e-tron),아우디 e-트론
+audi_etrongt,아우디,e-tron GT,수입,세단,^아우디$,^RS\s?e-tron GT|^e-tron GT,아우디 e-트론 GT
+porsche_911,포르쉐,911,수입,쿠페,^포르쉐$,^911,포르쉐 911
+porsche_boxster,포르쉐,718 박스터,수입,컨버터블,^포르쉐$,^718\s*박스터,포르쉐 박스터
+porsche_cayman,포르쉐,718 카이맨,수입,쿠페,^포르쉐$,^718\s*카이맨,포르쉐 카이맨
+porsche_cayenne,포르쉐,카이엔,수입,SUV,^포르쉐$,^카이엔,포르쉐 카이엔
+porsche_macan,포르쉐,마칸,수입,SUV,^포르쉐$,^마칸,포르쉐 마칸
+porsche_panamera,포르쉐,파나메라,수입,세단,^포르쉐$,^파나메라,포르쉐 파나메라
+porsche_taycan,포르쉐,타이칸,수입,세단,^포르쉐$,^타이칸,포르쉐 타이칸
+bmw_1series,BMW,1시리즈,수입,해치백,^BMW$,^(?:BMW\s+)?(?:M1\d\d|1\d\d),BMW 1 시리즈
+bmw_2series,BMW,2시리즈,수입,쿠페,^BMW$,^(?:BMW\s+)?(?:M2\d\d|2\d\d),BMW 2 시리즈
+bmw_3series,BMW,3시리즈,수입,세단,^BMW$,^(?:BMW\s+)?(?:M3\d\d|3\d\d),BMW 3 시리즈
+bmw_4series,BMW,4시리즈,수입,쿠페,^BMW$,^(?:BMW\s+)?(?:M4\d\d|4\d\d),BMW 4 시리즈
+bmw_5series,BMW,5시리즈,수입,세단,^BMW$,^(?:BMW\s+)?(?:M5\d\d|5\d\d|i5(?![\dA-Za-z])),BMW 5 시리즈
+bmw_6series,BMW,6시리즈,수입,세단,^BMW$,^(?:BMW\s+)?(?:M6\d\d|6\d\d),BMW 6 시리즈
+bmw_7series,BMW,7시리즈,수입,세단,^BMW$,^(?:BMW\s+)?(?:M7\d\d|7\d\d|i7(?![\dA-Za-z])),BMW 7 시리즈
+bmw_8series,BMW,8시리즈,수입,쿠페,^BMW$,^(?:BMW\s+)?(?:M8\d\d|8\d\d),BMW 8 시리즈
+bmw_x1,BMW,X1,수입,SUV,^BMW$,^(?:BMW\s+)?X1(?!\d),BMW X1
+bmw_x2,BMW,X2,수입,SUV,^BMW$,^(?:BMW\s+)?X2(?!\d),BMW X2
+bmw_x3,BMW,X3,수입,SUV,^BMW$,^(?:BMW\s+)?X3(?!\d),BMW X3
+bmw_x4,BMW,X4,수입,SUV,^BMW$,^(?:BMW\s+)?X4(?!\d),BMW X4
+bmw_x5,BMW,X5,수입,SUV,^BMW$,^(?:BMW\s+)?X5(?!\d),BMW X5
+bmw_x6,BMW,X6,수입,SUV,^BMW$,^(?:BMW\s+)?X6(?!\d),BMW X6
+bmw_x7,BMW,X7,수입,SUV,^BMW$,^(?:BMW\s+)?X7(?!\d),BMW X7
+bmw_m2,BMW,M2,수입,쿠페,^BMW$,^(?:BMW\s+)?M2(?![\dA-Za-z]),BMW M2
+bmw_m3,BMW,M3,수입,세단,^BMW$,^(?:BMW\s+)?M3(?![\dA-Za-z]),BMW M3
+bmw_m4,BMW,M4,수입,쿠페,^BMW$,^(?:BMW\s+)?M4(?![\dA-Za-z]),BMW M4
+bmw_m5,BMW,M5,수입,세단,^BMW$,^(?:BMW\s+)?M5(?![\dA-Za-z]),BMW M5
+bmw_m8,BMW,M8,수입,쿠페,^BMW$,^(?:BMW\s+)?M8(?![\dA-Za-z]),BMW M8
+bmw_z4,BMW,Z4,수입,컨버터블,^BMW$,^(?:BMW\s+)?Z4(?![\dA-Za-z]),BMW Z4
+bmw_i3,BMW,i3,수입,해치백,^BMW$,^(?:BMW\s+)?i3(?![\dA-Za-z]),BMW i3
+bmw_i4,BMW,i4,수입,세단,^BMW$,^(?:BMW\s+)?i4(?![\dA-Za-z]),BMW i4
+bmw_i8,BMW,i8,수입,쿠페,^BMW$,^(?:BMW\s+)?i8(?![\dA-Za-z]),BMW i8
+bmw_xm,BMW,XM,수입,SUV,^BMW$,^(?:BMW\s+)?XM(?![\dA-Za-z]),BMW XM
+benz_a,메르세데스-벤츠,A-클래스,수입,해치백,^벤츠$,^(?:(?:Mercedes|Mercedces)[- ](?:Benz|AMG|Maybach)\s+|벤츠\s+)?A(?=\s?\d|\s|$),메르세데스-벤츠 A 클래스
+benz_c,메르세데스-벤츠,C-클래스,수입,세단,^벤츠$,^(?:(?:Mercedes|Mercedces)[- ](?:Benz|AMG|Maybach)\s+|벤츠\s+)?C(?=\s?\d|\s|$),메르세데스-벤츠 C 클래스
+benz_e,메르세데스-벤츠,E-클래스,수입,세단,^벤츠$,^(?:(?:Mercedes|Mercedces)[- ](?:Benz|AMG|Maybach)\s+|벤츠\s+)?E(?=\s?\d|\s|$),메르세데스-벤츠 E 클래스
+benz_s,메르세데스-벤츠,S-클래스,수입,세단,^벤츠$,^(?:(?:Mercedes|Mercedces)[- ](?:Benz|AMG|Maybach)\s+|벤츠\s+)?S(?=\s?\d|\s|$),메르세데스-벤츠 S 클래스
+benz_g,메르세데스-벤츠,G-클래스,수입,SUV,^벤츠$,^(?:(?:Mercedes|Mercedces)[- ](?:Benz|AMG|Maybach)\s+|벤츠\s+)?G(?=\s?\d|\s|$),메르세데스-벤츠 G 클래스
+benz_cla,메르세데스-벤츠,CLA-클래스,수입,세단,^벤츠$,^(?:(?:Mercedes|Mercedces)[- ](?:Benz|AMG|Maybach)\s+|벤츠\s+)?CLA(?=\s?\d|\s|$),메르세데스-벤츠 CLA
+benz_cls,메르세데스-벤츠,CLS-클래스,수입,세단,^벤츠$,^(?:(?:Mercedes|Mercedces)[- ](?:Benz|AMG|Maybach)\s+|벤츠\s+)?CLS(?=\s?\d|\s|$),메르세데스-벤츠 CLS
+benz_gla,메르세데스-벤츠,GLA-클래스,수입,SUV,^벤츠$,^(?:(?:Mercedes|Mercedces)[- ](?:Benz|AMG|Maybach)\s+|벤츠\s+)?GLA(?=\s?\d|\s|$),메르세데스-벤츠 GLA
+benz_glc,메르세데스-벤츠,GLC-클래스,수입,SUV,^벤츠$,^(?:(?:Mercedes|Mercedces)[- ](?:Benz|AMG|Maybach)\s+|벤츠\s+)?GLC(?=\s?\d|\s|$),메르세데스-벤츠 GLC
+benz_gle,메르세데스-벤츠,GLE-클래스,수입,SUV,^벤츠$,^(?:(?:Mercedes|Mercedces)[- ](?:Benz|AMG|Maybach)\s+|벤츠\s+)?GLE(?=\s?\d|\s|$),메르세데스-벤츠 M 클래스
+benz_sl,메르세데스-벤츠,SL-클래스,수입,컨버터블,^벤츠$,^(?:(?:Mercedes|Mercedces)[- ](?:Benz|AMG|Maybach)\s+|벤츠\s+)?SL(?=\s?\d|\s|$),메르세데스-벤츠 SL
+benz_eqb,메르세데스-벤츠,EQB,수입,SUV,^벤츠$,^(?:(?:Mercedes|Mercedces)[- ](?:Benz|AMG|Maybach)\s+|벤츠\s+)?EQB(?=\s?\d|\s|$),메르세데스-벤츠 EQB
+benz_eqe,메르세데스-벤츠,EQE,수입,세단,^벤츠$,^(?:(?:Mercedes|Mercedces)[- ](?:Benz|AMG|Maybach)\s+|벤츠\s+)?EQE(?=\s?\d|\s|$),메르세데스-벤츠 EQE
+benz_eqs,메르세데스-벤츠,EQS,수입,세단,^벤츠$,^(?:(?:Mercedes|Mercedces)[- ](?:Benz|AMG|Maybach)\s+|벤츠\s+)?EQS(?=\s?\d|\s|$),메르세데스-벤츠 EQS
+benz_gt,메르세데스-벤츠,GT,수입,쿠페,^벤츠$,^(?:(?:Mercedes|Mercedces)[- ](?:Benz|AMG|Maybach)\s+|벤츠\s+)?GT(?=\s?\d|\s|$),메르세데스-AMG GT
