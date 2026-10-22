@@ -37,6 +37,15 @@ COLLECTED_REGISTRY = DATA_DIR / "cache" / "collected.json"   # 항목별로 이�
 # ── 청킹 · 검색 (명세서 2.5 — 바꿔 가며 근거가 어떻게 달라지는지 비교한다) ──
 CHUNK_SIZE = 1000                   # 청크 크기(글자)
 CHUNK_OVERLAP = 200                 # 청크끼리 겹치는 길이(글자) — 문장이 경계에서 잘려도 앞뒤 맥락이 남는다
+TOP_K = 5                           # 외부 문서에서 가져올 근거 수 (메타 청크 1개는 별도로 항상 들어간다 — F2006)
+SEARCH_TYPE = "similarity"          # "similarity"(유사도) 또는 "mmr"(다양성 고려 — 심화 F2014)
+MMR_FETCH_K = 20                    # MMR: 후보를 넉넉히 가져올 수
+MMR_LAMBDA = 0.5                    # MMR: 1에 가까울수록 유사도, 0에 가까울수록 다양성을 중시
+
+# ── 답변 생성 (프롬프트 3) ───────────────────────────────
+MAX_HISTORY_MESSAGES = 6            # 함께 보낼 이전 대화 수 (user · assistant 각각 1개로 센다)
+# 화면 · 답변 아래에 항상 붙이는 안내. 데이터 시점과 표시연비의 성격을 알린다. (F2012)
+DATA_NOTICE = "연비·사양 수치는 한국에너지공단 2024-11-29 등록 데이터 기준이며, 표시연비는 신차 인증값입니다. 실제 연비는 주행 조건과 차량 상태에 따라 다를 수 있습니다."
 
 # ── 공공데이터포털 — 한국에너지공단 자동차 표시연비 목록 조회 서비스 ──
 CAREFF_URL = "https://apis.data.go.kr/B553530/CAREFF/CAREFF_LIST"
@@ -62,12 +71,14 @@ REQUEST_INTERVAL = 0.3              # 연속 호출 사이 쉬는 시간(초)
 # 화면 · README · 근거 표시에서 같은 문구를 쓰도록 여기 한 곳에 둔다.
 SOURCES = {
     "kea_careff": {
+        "label": "공단 연비 데이터",       # 근거 목록에 붙는 출처 종류 (F2007 — 항목 메타데이터)
         "name": "한국에너지공단 자동차 표시연비 목록 조회 서비스",
         "provider": "한국에너지공단",
         "url": "https://www.data.go.kr/data/15139827/openapi.do",
         "license": "공공데이터포털 이용허락범위 제한 없음",
     },
     "kowiki": {
+        "label": "위키백과",              # 근거 목록에 붙는 출처 종류 (F2007 — 외부 문서)
         "name": "한국어 위키백과",
         "provider": "위키미디어 재단",
         "url": "https://ko.wikipedia.org/",
