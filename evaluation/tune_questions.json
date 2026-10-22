@@ -1,0 +1,14 @@
+[
+  {"id": 1, "item_id": "hyundai_ioniq9", "question": "배터리 용량은 몇 kWh야?", "keywords": ["110.3"]},
+  {"id": 2, "item_id": "hyundai_ioniq9", "question": "공기저항 계수는 얼마야?", "keywords": ["0.259"]},
+  {"id": 3, "item_id": "hyundai_ioniq9", "question": "어느 공장에서 생산해?", "keywords": ["아산", "조지아"]},
+  {"id": 4, "item_id": "kia_ev4", "question": "배터리 용량은 어떻게 돼?", "keywords": ["81.4", "58.3"]},
+  {"id": 5, "item_id": "kia_ev4", "question": "급속 충전으로 10%에서 80%까지 얼마나 걸려?", "keywords": ["31분"]},
+  {"id": 6, "item_id": "kia_ev3", "question": "트렁크 용량은 얼마야?", "keywords": ["460"]},
+  {"id": 7, "item_id": "kia_tasman", "question": "최대 견인 중량은 얼마야?", "keywords": ["3,500"]},
+  {"id": 8, "item_id": "kia_tasman", "question": "국내에서 파는 모델은 어떤 엔진이 들어가?", "keywords": ["281마력"]},
+  {"id": 9, "item_id": "kia_seltos", "question": "2세대 모델은 언제 나왔어?", "keywords": ["2025년 12월"]},
+  {"id": 10, "item_id": "hyundai_avante", "question": "현대자동차는 아반떼를 몇 세대로 구분해?", "keywords": ["8세대로 구분"]},
+  {"id": 11, "item_id": "hyundai_avante", "question": "7세대 모델의 코드명과 출시 시기는?", "keywords": ["CN7", "2020년"]},
+  {"id": 12, "item_id": "hyundai_palisade", "question": "3세대에 새로 생긴 하이브리드는 어떤 엔진이야?", "keywords": ["싱글터보 하이브리드"]}
+]

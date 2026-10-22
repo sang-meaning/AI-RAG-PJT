@@ -28,12 +28,16 @@ import config
 from store.vectorstore import get_store
 
 
+# 소제목 → 빈 줄 → 줄바꿈 → 문장 순서로 자른다. 세대 · 섹션이 가능한 한 통째로 한 청크에 들어가게. (설정 실험도 같은 기준을 쓴다)
+SEPARATORS = ["\n## ", "\n\n", "\n", ". ", " ", ""]
+
+
 @lru_cache(maxsize=1)
 def get_splitter() -> RecursiveCharacterTextSplitter:
     return RecursiveCharacterTextSplitter(
         chunk_size=config.CHUNK_SIZE,
         chunk_overlap=config.CHUNK_OVERLAP,
-        separators=["\n## ", "\n\n", "\n", ". ", " ", ""],
+        separators=SEPARATORS,
     )
 
 
