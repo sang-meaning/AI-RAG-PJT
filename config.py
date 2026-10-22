@@ -42,6 +42,10 @@ SEARCH_TYPE = "similarity"          # "similarity"(유사도) 또는 "mmr"(다�
 MMR_FETCH_K = 20                    # MMR: 후보를 넉넉히 가져올 수
 MMR_LAMBDA = 0.5                    # MMR: 1에 가까울수록 유사도, 0에 가까울수록 다양성을 중시
 
+# ── 조건 기반 항목 탐색 (F2011) ─────────────────────────
+SEARCH_CANDIDATES = 10              # 메타 필터 · 정렬 뒤 LLM에게 보여 줄 후보 수
+SEARCH_MAX_RESULTS = 5              # 화면에 보여 줄 최대 카드 수
+
 # ── 답변 생성 (프롬프트 3) ───────────────────────────────
 MAX_HISTORY_MESSAGES = 6            # 함께 보낼 이전 대화 수 (user · assistant 각각 1개로 센다)
 # 화면 · 답변 아래에 항상 붙이는 안내. 데이터 시점과 표시연비의 성격을 알린다. (F2012)

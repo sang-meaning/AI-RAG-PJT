@@ -10,13 +10,14 @@
     streamlit run app.py
 
 화면 구성
-    사이드바   차 선택 · 선택한 차 정보 · 색인 건수 · 수집된 위키 문서 · 지금 대화 지우기
+    사이드바   차 선택 · 🔎 이런 차 찾아줘(조건 탐색) · 선택한 차 정보 · 색인 건수 · 수집된 위키 문서 · 지금 대화 지우기
     본문       모드(💬 질문하기 / 🔎 사실 판정) — 두 모드는 대화를 따로 저장한다
                질문하기   질문 → 진행 상태 → 답변 → 근거 → [🔎 사실 판정하러 가기]
                사실 판정  주장 → 진행 상태 → 판정 배지 · 이유 → 근거
 
 명세 대응
     F2009  목록에서 차를 고르고 채팅으로 묻는다. 대화 기록은 차마다, 모드마다 따로 저장한다.
+    F2011  조건 기반 탐색 — "연비 좋은 하이브리드 SUV"처럼 조건으로 차를 찾고, 카드를 누르면 그 차의 질문하기로 넘어간다.
     F2010  사실 판정 — 들은 주장을 근거로 사실 / 부분적으로 사실 / 사실 아님 / 확인되지 않음 판정
     F2008  답변에 실제로 인용된 근거만 제목 · 출처 종류 · 원문 링크와 함께 보여 준다. 인용이 없으면 알린다.
     F2012  문서 수집 · 답변 생성 중 진행 상태를 보여 주고, 키 누락 · 색인 없음 · 오류를 안내한다.
@@ -32,6 +33,7 @@ import config
 from data_prep.build_items import load_items
 from rag.graph import answer_question
 from service.fact_check import VERDICTS, check_claim
+from service.search import find_cars
 from store.index_docs import indexed_titles
 from store.vectorstore import MissingKeyError, count
 
@@ -51,6 +53,7 @@ FACT_EXAMPLES = [
 ]
 MODE_ASK, MODE_FACT = "💬 질문하기", "🔎 사실 판정"
 MODE_KEY = {MODE_ASK: "ask", MODE_FACT: "fact"}
+FINDER_EXAMPLES = ["연비 좋은 하이브리드 SUV", "한 번 충전에 500km 넘게 가는 국산 전기차", "1등급 세단"]
 
 
 # ── 데이터 ───────────────────────────────────────────
@@ -85,6 +88,12 @@ def go_fact_check(item_id: str, question: str) -> None:
     judged = {m["content"] for m in chat_of(item_id, MODE_FACT) if m["role"] == "user"}
     if question not in judged:
         st.session_state.pending_fact = (item_id, question)
+
+
+def pick_car(item_id: str) -> None:
+    """조건 탐색 카드의 [이 차에 대해 묻기] 콜백. 차 선택 상자와 모드를 바꾼다. (위젯 값은 콜백에서만 바꿀 수 있다)"""
+    st.session_state.selected_item = item_id
+    st.session_state.mode = MODE_ASK
 
 
 # ── 그리기 ───────────────────────────────────────────
@@ -162,6 +171,42 @@ def show_sidebar(selected: str | None, mode: str) -> None:
               on_click=lambda: chat_of(selected, mode).clear())
 
 
+def show_finder() -> None:
+    """사이드바의 조건 탐색 (F2011). 결과는 session_state.finder 에 두어 다른 버튼을 눌러도 남아 있게 한다."""
+    found = st.session_state.get("finder")
+    with st.expander("🔎 이런 차 찾아줘", expanded=bool(found)):
+        # 폼으로 감싸면 Enter 로도 찾고, 글자를 칠 때마다 화면이 다시 그려지지 않는다.
+        with st.form("finder_form", border=False):
+            query = st.text_input("찾는 조건", placeholder=FINDER_EXAMPLES[0],
+                                  help="예) " + " / ".join(FINDER_EXAMPLES))
+            submitted = st.form_submit_button("찾기", width="stretch")
+        if submitted and query.strip():
+            status = st.status("차를 찾는 중…", expanded=True)
+            try:
+                found = find_cars(query.strip(), on_progress=status.write) | {"query": query.strip()}
+            except Exception:
+                status.update(label="중단됨", state="error")
+                st.error("탐색 결과를 받지 못했습니다. 키와 네트워크를 확인한 뒤 다시 시도해 주세요.")
+                return
+            status.update(label=f"조건에 맞는 차 {found['candidates']}대 중 {len(found['results'])}대 추천",
+                          state="complete", expanded=False)
+            st.session_state.finder = found
+        if not found:
+            return
+
+        st.caption(f"“{found['query']}” → 적용한 조건: {found['condition_text']}")
+        if not found["results"]:
+            st.info("조건에 맞는 차를 찾지 못했습니다. 조건을 줄여 다시 찾아보세요.")
+        for r in found["results"]:
+            with st.container(border=True):
+                st.markdown(f"**{r['title']}** · {r['label']}")
+                if r["stat"]:
+                    st.caption(r["stat"] + " (공단 연비 데이터)")
+                st.markdown(md(r["reason"]))
+                st.button("이 차에 대해 묻기", key=f"pick_{r['item_id']}", width="stretch",
+                          on_click=pick_car, args=(r["item_id"],))
+
+
 # ── 질문 처리 ─────────────────────────────────────────
 def status_label(item: dict, result: dict) -> str:
     prep = result["prep"]
@@ -233,6 +278,8 @@ with st.sidebar:
         key="selected_item",
     )
     ready = bool(os.environ.get("GMS_KEY"))
+    if ready and count(config.META_COLLECTION):
+        show_finder()
     if ready:
         show_sidebar(selected, st.session_state.mode)
 
@@ -247,7 +294,7 @@ if count(config.META_COLLECTION) == 0:
     st.warning("차량 메타데이터 색인이 비어 있습니다. 터미널에서 `python -m store.index_meta` 를 먼저 실행하세요.")
     st.stop()
 if not selected:
-    st.info("왼쪽에서 질문할 차를 고르세요.")
+    st.info("왼쪽에서 질문할 차를 고르세요. 어떤 차가 맞을지 모르겠다면 **🔎 이런 차 찾아줘**에 조건을 적어 보세요.")
     st.markdown("**이런 질문을 할 수 있어요**\n" + "\n".join(f"- {q}" for q in EXAMPLES))
     st.caption(f"※ {config.DATA_NOTICE}")
     st.stop()

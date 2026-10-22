@@ -33,6 +33,32 @@ def ask(system: str, user: str) -> str:
     return get_llm().invoke(messages).content
 
 
+def parse_json_object(text: str) -> dict:
+    """LLM 답에서 첫 번째 JSON 객체 { ... } 를 꺼낸다. 못 읽으면 빈 dict."""
+    start = (text or "").find("{")
+    end = (text or "").rfind("}")
+    if start == -1 or end <= start:
+        return {}
+    try:
+        value = json.loads(text[start:end + 1])
+    except json.JSONDecodeError:
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+def parse_json_list(text: str) -> list:
+    """LLM 답에서 첫 번째 JSON 배열을 꺼낸다. 원소가 객체여도 그대로 돌려준다. 못 읽으면 빈 목록."""
+    start = (text or "").find("[")
+    end = (text or "").rfind("]")
+    if start == -1 or end <= start:
+        return []
+    try:
+        value = json.loads(text[start:end + 1])
+    except json.JSONDecodeError:
+        return []
+    return value if isinstance(value, list) else []
+
+
 def parse_json_array(text: str) -> list[str]:
     """'["현대 아반떼", "하이브리드 자동차"]' → ['현대 아반떼', '하이브리드 자동차']"""
     match = re.search(r"\[.*?\]", text or "", flags=re.DOTALL)
