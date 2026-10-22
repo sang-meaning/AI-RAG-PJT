@@ -8,6 +8,7 @@
 노드
     retrieve   ① 선택한 차의 메타 청크 — 검색 없이 ID로 꺼내 항상 [근거 1] 로 넣는다
                ② 질문에 다른 차 이름이 있으면 그 차의 메타 청크도 넣는다 (비교 질문용, 최대 2대)
+               ②' 선택한 차 자체 위키 문서의 목차 청크 — 검색 없이 항상 넣는다 ("몇 세대까지?" 같은 개요 질문용)
                ③ car_docs 에서 선택한 차로 범위를 좁혀(item_id 필터) 의미 검색 — Top-k · 검색 방식 · 차 이름 붙이기는 config
                ④ 병합 · 중복 제거 → 근거 번호 부여, 출처 종류(공단 연비 데이터 / 위키백과) 표시
     generate   프롬프트 3 — 근거만으로 답하고 주장마다 [근거 n] 을 붙인다. 근거가 없으면 확인되지 않는다고 답한다.
@@ -123,6 +124,19 @@ def _doc_evidence(item: dict, question: str) -> list[dict]:
     return results
 
 
+def _toc_evidence(item: dict) -> list[dict]:
+    """선택한 차 자체 위키 문서의 목차 청크. 소제목 나열이라 질문과의 유사도가 낮아 검색으로는 잘 잡히지 않는다.
+    (실험: 쏘나타 "몇 세대까지 나왔어?" — 목차 청크가 색인돼 있어도 Top-k 5 에 들지 못했다) 그래서 ID 대신 조건으로 꺼내 항상 넣는다."""
+    where = {"$and": [{"item_id": item["item_id"]}, {"chunk_index": "toc"}, {"doc_title": item["kowiki_title"]}]}
+    got = get_store(config.DOCS_COLLECTION)._collection.get(where=where, include=["documents", "metadatas"])
+    source = config.SOURCES["kowiki"]
+    return [
+        {"chunk_id": cid, "item_id": item["item_id"], "source": "kowiki", "label": source["label"],
+         "title": meta["doc_title"], "url": meta["url"], "text": doc}
+        for cid, doc, meta in zip(got["ids"], got["documents"], got["metadatas"])
+    ]
+
+
 def format_evidence(evidence: list[dict]) -> str:
     return "\n\n".join(f"[근거 {e['no']}] {e['label']} · {e['title']}\n{e['text']}" for e in evidence)
 
@@ -133,7 +147,7 @@ def retrieve(state: RAGState) -> dict:
     ids = [item["item_id"]] + mentioned_items(question, exclude=item["item_id"])
 
     merged, seen_ids, seen_text = [], set(), set()
-    for e in _meta_evidence(ids) + _doc_evidence(item, question):
+    for e in _meta_evidence(ids) + _toc_evidence(item) + _doc_evidence(item, question):
         key = " ".join(e["text"].split())          # 같은 내용이 다른 청크로 두 번 들어오는 경우도 거른다
         if e["chunk_id"] in seen_ids or key in seen_text:
             continue

@@ -17,6 +17,9 @@
         → 두 차가 같은 문서(예: 하이브리드 자동차)를 수집해도 서로 덮어쓰지 않는다.
         → 같은 차가 같은 문서를 다시 넣으면 덮어쓰기만 일어난다.
     청크마다 문서 제목 · 원문 URL · 관련 항목을 메타데이터로 저장한다. (근거 표시 — F2008)
+    목차 청크 — 문서마다 소제목을 순서대로 모은 청크를 하나 더 넣는다. ID = "항목ID:문서ID:toc"
+        → "몇 세대까지 나왔어?"처럼 문서 전체 구조를 묻는 질문은 본문 청크 하나로는 답할 수 없다.
+          (실험: 쏘나타 3만 자 · 56청크에서 "8세대(DN8)" 청크가 검색되지 않으면 마지막 세대를 알 수 없었다)
 
 수집한 검색어 기록은 data/cache/collected.json 에 둔다.
 Vector DB(data/chroma)를 지웠는데 기록만 남아 있으면 수집을 건너뛰게 되므로,
@@ -102,6 +105,24 @@ def reset_item(item_id: str) -> int:
 
 
 # ── 색인 ─────────────────────────────────────────────
+# 목차에서 뺄 소제목 — 세대마다 반복돼 목차를 길게만 만든다
+TOC_SKIP = {"라인업", "제원", "각주", "같이 보기", "외부 링크"}
+TOC_MIN_HEADINGS = 3                # 소제목이 이보다 적은 짧은 문서는 목차 청크를 만들지 않는다
+
+
+def toc_text(doc: dict, text: str) -> str | None:
+    """'## 1세대(Y)' 같은 소제목을 순서대로 모아 한 줄로 만든다. 소제목이 적으면 None."""
+    headings = []
+    for line in text.splitlines():
+        if line.startswith("## "):
+            h = line[3:].strip()
+            if h and h not in TOC_SKIP and h not in headings:
+                headings.append(h)
+    if len(headings) < TOC_MIN_HEADINGS:
+        return None
+    return f"[{doc['title']}]\n목차 (문서의 소제목 순서): " + " · ".join(headings)
+
+
 def index_document(item: dict, doc: dict, query: str, max_len: int | None = None) -> int:
     """본문 1건을 청킹해 car_docs 에 넣는다. 넣은 청크 수를 돌려준다.
 
@@ -130,8 +151,14 @@ def index_document(item: dict, doc: dict, query: str, max_len: int | None = None
             "collected_at": collected_at,
         })
 
+    toc = toc_text(doc, text)
+    if toc:
+        ids.append(f"{item['item_id']}:{doc['pageid']}:toc")
+        texts.append(toc)
+        metas.append({**metas[0], "chunk_index": "toc"})
+
     get_store(config.DOCS_COLLECTION).add_texts(texts=texts, metadatas=metas, ids=ids)
-    return len(chunks)
+    return len(texts)
 
 
 def rechunk_all() -> dict:
