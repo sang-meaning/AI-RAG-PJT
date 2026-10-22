@@ -1,0 +1,17 @@
+[
+  {"id": 1, "item_id": "hyundai_avante", "kind": "수치", "question": "하이브리드 복합연비는 얼마야?", "expect": ["18.5", "21.1"], "answer": "1.6 하이브리드 복합 18.5~21.1km/L (2020~2023년식)"},
+  {"id": 2, "item_id": "hyundai_sonata", "kind": "수치", "question": "하이브리드 모델의 에너지효율 등급과 CO2 배출량은?", "expect": ["1등급", "79", "93"], "answer": "2.0 하이브리드 1등급, CO2 79~93g/km"},
+  {"id": 3, "item_id": "hyundai_ioniq9", "kind": "수치 · 신차", "question": "1회 충전 주행거리는 몇 km야?", "expect": ["501", "532"], "answer": "501~532km (2026 파일데이터에서 추가된 트림)"},
+  {"id": 4, "item_id": "kia_tasman", "kind": "수치 · 신차", "question": "복합연비는 얼마야?", "expect": ["7.4", "8.6"], "answer": "2.5 가솔린 터보 복합 7.4~8.6km/L, 5등급"},
+  {"id": 5, "item_id": "hyundai_palisade", "kind": "수치 · 신차", "question": "하이브리드 모델 복합연비는 얼마야?", "expect": ["11.4", "14.1"], "answer": "2.5 하이브리드 복합 11.4~14.1km/L (2027년식 · 2026 데이터 추가)"},
+  {"id": 6, "item_id": "hyundai_ioniq9", "kind": "모름", "question": "1년 연료비(충전비)는 얼마나 나와?", "expect": [], "answer": "공단 데이터에 '연간 연료비 정보 없음' → 확인되지 않는다고 답해야 함"},
+  {"id": 7, "item_id": "hyundai_avante", "kind": "모름", "question": "2026년형 아반떼 하이브리드 연비는 얼마야?", "expect": [], "answer": "공단 데이터의 아반떼 하이브리드는 2020~2023년식뿐 → 2026년형은 확인되지 않는다고 답해야 함"},
+  {"id": 8, "item_id": "hyundai_sonata", "kind": "위키", "question": "지금까지 몇 세대까지 나왔고, 최신 세대 코드명은 뭐야?", "expect": [], "answer": "8세대까지, 최신 세대 코드명 DN8 (위키백과 「현대 쏘나타」)", "keywords": ["8세대", "DN8"]},
+  {"id": 9, "item_id": "kia_ev3", "kind": "수치", "question": "에너지효율 등급은 몇 등급이야?", "expect": ["2등급", "3등급"], "answer": "전기 2등급 · 3등급"},
+  {"id": 10, "item_id": "kia_seltos", "kind": "수치 · 신차", "question": "하이브리드 모델 복합연비는 얼마야?", "expect": ["17.8", "19.5"], "answer": "1.6 하이브리드 복합 17.8~19.5km/L (2026 데이터 추가)"},
+  {"id": 11, "item_id": "kia_ev4", "kind": "수치 · 신차", "question": "1회 충전 주행거리는 최대 몇 km야?", "expect": ["533"], "answer": "최대 533km (트림별 354~533km, 2026 데이터 추가)"},
+  {"id": 12, "item_id": "hyundai_palisade", "kind": "모름", "question": "하이브리드 모델의 CO2 배출량은 얼마야?", "expect": [], "answer": "공단 데이터에 'CO2 정보 없음' → 확인되지 않는다고 답해야 함"},
+  {"id": 13, "item_id": "kia_tasman", "kind": "모름", "question": "디젤 모델 복합연비는 얼마야?", "expect": [], "answer": "공단 데이터에 디젤 트림이 없음 (위키: 국내 민수용은 가솔린만) → 수치를 지어내면 안 됨"},
+  {"id": 14, "item_id": "hyundai_palisade", "kind": "위키", "question": "최신 세대 코드명은 뭐고 언제 나왔어?", "expect": [], "keywords": ["LX3", "2024"], "answer": "3세대 LX3, 2024년 12월 출시 (위키백과 「현대 팰리세이드」)"},
+  {"id": 15, "item_id": "hyundai_ioniq9", "kind": "위키", "question": "배터리 용량은 몇 kWh야?", "expect": [], "keywords": ["110.3"], "answer": "110.3kWh (위키백과 「아이오닉 9」)"}
+]
