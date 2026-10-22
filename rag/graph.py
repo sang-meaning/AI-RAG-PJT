@@ -17,6 +17,7 @@
 실행 (프로젝트 폴더에서):
     python -m rag.graph --graph                                         # 그래프 구조만 출력 (LLM 호출 없음)
     python -m rag.graph hyundai_avante "아반떼 하이브리드 복합연비는?"     # 문서 준비 + 답변
+    ... --top-k 3 / --mmr                                               # 검증용 — 설정 파일을 고치지 않고 이번 실행만 바꾼다
 """
 
 import re
@@ -225,20 +226,29 @@ def main() -> None:
     if "--graph" in sys.argv:
         print(get_graph().get_graph().draw_mermaid())        # 명세서 4.3 — 두 노드 구성 확인
         return
-    if len(sys.argv) < 3:
-        sys.exit('사용법: python -m rag.graph <item_id> "질문"   또는   python -m rag.graph --graph')
+    args = sys.argv[1:]
+    if "--top-k" in args:                                   # 검증용 (명세 4.3 — Top-k 를 바꿨을 때 근거 목록 비교)
+        i = args.index("--top-k")
+        config.TOP_K = int(args[i + 1])
+        del args[i:i + 2]
+    if "--mmr" in args:                                     # 검증용 (F2014 — 유사도 / MMR 근거 목록 비교)
+        config.SEARCH_TYPE = "mmr"
+        args.remove("--mmr")
+    if len(args) < 2:
+        sys.exit('사용법: python -m rag.graph <item_id> "질문" [--top-k N] [--mmr]   또는   python -m rag.graph --graph')
 
-    item = _items_by_id().get(sys.argv[1])
+    item = _items_by_id().get(args[0])
     if not item:
-        sys.exit(f"항목 '{sys.argv[1]}' 이 없습니다.")
+        sys.exit(f"항목 '{args[0]}' 이 없습니다.")
     try:
         if count(config.META_COLLECTION) == 0:
             sys.exit("메타데이터 색인이 비어 있습니다. python -m store.index_meta 를 먼저 실행하세요.")
-        result = answer_question(item, sys.argv[2], on_progress=lambda m: print(f"  … {m}"))
+        print(f"  … 검색 설정: Top-k {config.TOP_K} · {config.SEARCH_TYPE} · 검색 문장 \"{search_query(item, args[1])}\"")
+        result = answer_question(item, args[1], on_progress=lambda m: print(f"  … {m}"))
     except (MissingKeyError, RuntimeError) as e:
         sys.exit(str(e))
 
-    print(f"\n[{item['title']}] {sys.argv[2]}\n")
+    print(f"\n[{item['title']}] {args[1]}\n")
     print(result["answer"])
     print("\n── 검색된 근거 ──")
     for e in result["evidence"]:
