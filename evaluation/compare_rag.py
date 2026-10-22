@@ -24,6 +24,7 @@
     python -m evaluation.compare_rag --only 3,5  # 일부 문항만
     python -m evaluation.compare_rag --force     # 저장된 답을 버리고 다시 묻는다
     python -m evaluation.compare_rag --report    # LLM을 부르지 않고 저장된 답으로 표만 다시 만든다
+    python -m evaluation.compare_rag --rag-only  # 검색 설정을 바꾼 뒤 — "LLM만" 답은 그대로 두고 RAG 답만 다시 받는다
 LLM 호출: 문항마다 LLM만 1회 + RAG 1~3회 (위키를 이미 수집한 차는 1~2회)
 """
 
@@ -103,20 +104,23 @@ def rag_answer(item: dict, question: str) -> dict:
     return {"answer": out["answer"], "used": [f"[근거 {e['no']}] {e['title']} · {e['label']}" for e in out["used"]]}
 
 
-def collect(questions: list[dict], items: dict, saved: dict, force: bool) -> dict:
+def collect(questions: list[dict], items: dict, saved: dict, force: bool, rag_only: bool = False) -> dict:
     for q in questions:
         key = str(q["id"])
-        if not force and saved.get(key, {}).get("question") == q["question"] and "rag" in saved[key]:
+        old = saved.get(key, {}) if saved.get(key, {}).get("question") == q["question"] else {}
+        if not force and not rag_only and "rag" in old:
             print(f"  {q['id']}. 저장된 답 사용 — {q['question']}")
             continue
         item = items[q["item_id"]]
         print(f"  {q['id']}. [{item['title']}] {q['question']}")
         t0 = time.time()
-        plain = plain_answer(item, q["question"])
+        keep_plain = rag_only and "plain" in old
+        plain = old["plain"] if keep_plain else plain_answer(item, q["question"])
+        plain_sec = old["seconds"]["plain"] if keep_plain else round(time.time() - t0, 1)
         t1 = time.time()
         rag = rag_answer(item, q["question"])
         saved[key] = {"question": q["question"], "item_id": q["item_id"], "plain": plain, "rag": rag,
-                      "seconds": {"plain": round(t1 - t0, 1), "rag": round(time.time() - t1, 1)}}
+                      "seconds": {"plain": plain_sec, "rag": round(time.time() - t1, 1)}}
         RAW_PATH.write_text(json.dumps(saved, ensure_ascii=False, indent=2), encoding="utf-8")   # 문항마다 저장 — 중간에 끊겨도 남는다
     return saved
 
@@ -159,7 +163,8 @@ def report(questions: list[dict], items: dict, saved: dict) -> str:
     return "\n".join([
         "# RAG 사용 전후 품질 비교 (F2015)",
         "",
-        f"- 모델: `{config.CHAT_MODEL}` (두 방식 같은 모델) · 검색 설정: Top-k {config.TOP_K}, {config.SEARCH_TYPE}, 청크 {config.CHUNK_SIZE}/{config.CHUNK_OVERLAP}",
+        f"- 모델: `{config.CHAT_MODEL}` (두 방식 같은 모델) · 검색 설정: Top-k {config.TOP_K}, {config.SEARCH_TYPE}, 청크 {config.CHUNK_SIZE}/{config.CHUNK_OVERLAP}"
+        f", 검색어에 차 이름 {'붙임' if config.QUERY_WITH_TITLE else '안 붙임'}",
         "- **LLM만**: 차 이름 + 질문만. \"확실하지 않으면 모른다고 답하라\"는 지시는 RAG와 똑같이 넣었다.",
         "- **RAG**: 서비스와 같은 경로 (문서 준비 → 메타 청크 + 위키 청크 검색 → 근거 기반 답변)",
         "- 정답표: 공단 연비 데이터(2026-04-24 기준) 항목 텍스트에서 옮겨 적음",
@@ -197,7 +202,7 @@ def main() -> None:
 
     if "--report" not in args:
         try:
-            saved = collect(questions, items, saved, force="--force" in args)
+            saved = collect(questions, items, saved, force="--force" in args, rag_only="--rag-only" in args)
         except (MissingKeyError, RuntimeError) as e:
             sys.exit(str(e))
 

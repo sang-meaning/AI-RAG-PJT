@@ -4,6 +4,11 @@
     indexed_titles(item_id)            이 차에 대해 이미 색인한 문서 제목들
     collected_queries(item_id)         이 차에 대해 이미 수집한 검색어들 (NF2002)
     remember_queries(item_id, 검색어)   수집을 마친 검색어를 기록한다
+    rechunk_all()                      이미 색인한 문서를 지금 청크 설정으로 다시 나눠 색인한다
+
+실행 (청크 크기 · 중복을 바꾼 뒤, 프로젝트 폴더에서):
+    python -m store.index_docs --rechunk
+    위키 본문은 캐시에서 읽으므로 위키 요청 · LLM 호출이 없다. (임베딩만 다시 한다)
 
 청크 규칙
     크기 · 중복 길이는 config.CHUNK_SIZE / CHUNK_OVERLAP 에서 바꾼다. (코드에 숫자를 쓰지 않는다)
@@ -127,3 +132,44 @@ def index_document(item: dict, doc: dict, query: str, max_len: int | None = None
 
     get_store(config.DOCS_COLLECTION).add_texts(texts=texts, metadatas=metas, ids=ids)
     return len(chunks)
+
+
+def rechunk_all() -> dict:
+    """car_docs 의 차 → 문서 구성은 그대로 두고, 지금 청크 설정으로 다시 나눠 넣는다. 수집 기록도 그대로 둔다."""
+    from data_prep import wiki
+    from data_prep.build_items import load_items
+
+    items = {i["item_id"]: i for i in load_items()}
+    got = _collection().get(include=["metadatas"])
+    docs = {}                                    # (item_id, doc_title) → 처음 수집할 때의 검색어
+    for meta in got["metadatas"]:
+        docs.setdefault((meta["item_id"], meta["doc_title"]), meta.get("query", meta["doc_title"]))
+    if got["ids"]:
+        for start in range(0, len(got["ids"]), 500):
+            _collection().delete(ids=got["ids"][start:start + 500])
+
+    stats = {"docs": 0, "chunks": 0, "missing": []}
+    for (item_id, title), query in sorted(docs.items()):
+        item, doc = items.get(item_id), wiki.fetch(title, min_len=0)
+        if not item or not doc:
+            stats["missing"].append(f"{item_id}:{title}")
+            continue
+        own = title == item["kowiki_title"]          # 차 자체 문서는 자르지 않는다 (F2004)
+        stats["chunks"] += index_document(item, doc, query=query, max_len=None if own else config.WIKI_MAX_TEXT_LEN)
+        stats["docs"] += 1
+    return stats
+
+
+if __name__ == "__main__":
+    import sys
+
+    from dotenv import load_dotenv
+
+    load_dotenv()
+    if "--rechunk" not in sys.argv:
+        sys.exit("사용법: python -m store.index_docs --rechunk")
+    before = _collection().count()
+    out = rechunk_all()
+    print(f"청크 {config.CHUNK_SIZE}/{config.CHUNK_OVERLAP} 로 다시 색인 — 문서 {out['docs']}건, 청크 {before} → {out['chunks']}개")
+    if out["missing"]:
+        print(f"  캐시에 없어 건너뛴 문서: {out['missing']}")

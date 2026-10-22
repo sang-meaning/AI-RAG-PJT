@@ -8,7 +8,14 @@
     ① 지금 car_docs 에 색인된 "차 → 문서" 구성을 그대로 가져와 (잡음 문서까지 포함 — 실제 상황과 같게)
     ② 위키 본문은 로컬 캐시에서 읽고 (위키 재요청 없음)
     ③ 청크 설정마다 실험용 컬렉션을 따로 만든다. (data/cache/chroma_exp — 서비스 색인은 건드리지 않는다)
-    ④ 같은 질문을 Top-k × 검색 방식으로 검색해, 정답 키워드가 담긴 청크가 근거에 들어왔는지 본다.
+    ④ 같은 질문을 Top-k × 검색 방식 × 검색어 구성으로 검색해, 정답 키워드가 담긴 청크가 근거에 들어왔는지 본다.
+
+바꾸는 값 (한 번에 하나씩 효과를 볼 수 있게 축을 나눈다)
+    청크 크기   500 · 1000 · 1500 (중복은 크기의 20%)
+    중복 길이   크기를 고정하고 중복만 — 500 / 0 · 50 · 100 · 200,  1000 / 0 · 100 · 200 · 300
+    Top-k      3 · 5 · 8
+    검색 방식   유사도(sim) · MMR
+    검색어     질문 그대로(plain) · 차 이름 + 질문(title)  — config.QUERY_WITH_TITLE
 
 지표 (검색 단계 — LLM 호출 없음, 질문 임베딩 12회 + 실험 컬렉션 색인 임베딩)
     적중        정답 키워드가 모두 검색된 청크 안에 있는 질문 수
@@ -23,7 +30,7 @@
 실행 (프로젝트 폴더에서):
     python -m evaluation.tune_retrieval                         # 검색 단계 전 조합 (18개)
     python -m evaluation.tune_retrieval --answer                # + 기본 조합 · 최고 조합 · 최고 조합의 반대 검색 방식 답변
-    python -m evaluation.tune_retrieval --answer 1000/200/k5/sim 500/100/k8/mmr   # 답변 조합 직접 지정
+    python -m evaluation.tune_retrieval --answer 1000/200/k5/sim/plain 500/100/k5/sim/title   # 답변 조합 직접 지정
     python -m evaluation.tune_retrieval --rebuild               # 실험 컬렉션을 지우고 다시 만든다
 """
 
@@ -51,10 +58,11 @@ RAW_PATH = HERE / "results" / "tune_retrieval.json"
 REPORT_PATH = HERE / "results" / "tune_retrieval.md"
 EXP_DIR = config.CACHE_DIR / "chroma_exp"          # 형상관리 제외 폴더
 
-CHUNKINGS = [(500, 100), (1000, 200), (1500, 300)]
+CHUNKINGS = [(500, 0), (500, 50), (500, 100), (500, 200), (1000, 0), (1000, 100), (1000, 200), (1000, 300), (1500, 300)]
 TOP_KS = [3, 5, 8]
 METHODS = ["sim", "mmr"]
-BASELINE = f"{config.CHUNK_SIZE}/{config.CHUNK_OVERLAP}/k{config.TOP_K}/sim"
+QUERIES = ["plain", "title"]
+BASELINE = "1000/200/k5/sim/plain"           # 실험을 시작할 때의 서비스 설정
 
 
 def norm(s: str) -> str:
@@ -155,25 +163,44 @@ def fmt(s: dict) -> list[str]:
     return [f"{s['hit']}/{s['n']}", first, f"{s['own']:.0%}", f"{s['docs']:.1f}", f"{s['chars']:,.0f}"]
 
 
+HEAD = "| 조합 | 적중 | 첫 적중 순위 | 자기 문서 | 문서 종류 | 근거 글자 수 |\n|---|---|---|---|---|---|"
+
+
+def rows_for(raw: dict, names: list[str]) -> list[str]:
+    out = []
+    for name in names:
+        mark = " **(시작 설정)**" if name == BASELINE else ""
+        out.append(f"| `{name}`{mark} | " + " | ".join(fmt(raw["summary"][name])) + " |")
+    return out
+
+
 def report(raw: dict) -> str:
-    lines = ["# 검색 설정 실험 (청크 · Top-k · 유사도/MMR)", "",
+    S = raw["summary"]
+    lines = ["# 검색 설정 실험 (청크 크기 · 중복 · Top-k · 유사도/MMR · 검색어 구성)", "",
              f"- 질문 {raw['n_questions']}개 (답이 위키 문서에만 있는 질문) · 차 {raw['n_items']}대 · 문서 {raw['n_docs']}건 "
              f"(서비스 car_docs 의 차 → 문서 구성을 그대로 사용, 잡음 문서 포함)",
-             f"- MMR: 후보 {config.MMR_FETCH_K}건, λ {config.MMR_LAMBDA} · 기본 설정: `{BASELINE}`",
+             f"- 조합 이름: `크기/중복/k(Top-k)/검색 방식/검색어` · MMR 후보 {config.MMR_FETCH_K}건, λ {config.MMR_LAMBDA} · 시작 설정 `{BASELINE}`",
              "- 지표: 적중(정답 키워드가 검색된 청크에 모두 있음) · 첫 적중 순위 · 자기 문서 비율 · 문서 종류 수 · 위키 근거 글자 수(질문당 평균)",
              "", "## 청크 설정별 청크 수", "", "| 크기 / 중복 | 청크 수 |", "|---|---|"]
     lines += [f"| {c} | {n} |" for c, n in raw["chunk_counts"].items()]
-    lines += ["", "## 검색 단계 — 전 조합", "", "| 조합 | 적중 | 첫 적중 순위 | 자기 문서 | 문서 종류 | 근거 글자 수 |", "|---|---|---|---|---|---|"]
-    for name, s in raw["summary"].items():
-        mark = " **(기본)**" if name == BASELINE else ""
-        lines.append(f"| `{name}`{mark} | " + " | ".join(fmt(s)) + " |")
 
-    lines += ["", "## 질문별 적중 (○ 적중 / × 놓침)", ""]
-    names = list(raw["summary"])
-    lines.append("| # | 질문 | " + " | ".join(f"`{n}`" for n in names) + " |")
-    lines.append("|---|---|" + "---|" * len(names))
+    lines += ["", "## ① 검색어 구성 — 차 이름을 붙이면 (Top-k 5 · 유사도)", "", HEAD]
+    lines += rows_for(raw, [f"{c}/k5/sim/{qm}" for c in ("500/100", "1000/200", "1500/300") for qm in QUERIES])
+    for qm in QUERIES:
+        lines += ["", f"## ② 청크 크기 (중복 20% · Top-k 5 · 유사도 · {qm})", "", HEAD]
+        lines += rows_for(raw, [f"{c}/k5/sim/{qm}" for c in ("500/100", "1000/200", "1500/300")])
+        lines += ["", f"## ③ 중복 길이 (크기 고정 · Top-k 5 · 유사도 · {qm})", "", HEAD]
+        lines += rows_for(raw, [f"{c}/k5/sim/{qm}" for c in ("500/0", "500/50", "500/100", "500/200",
+                                                            "1000/0", "1000/100", "1000/200", "1000/300")])
+        lines += ["", f"## ④ Top-k · 검색 방식 (중복 20% · {qm})", "", HEAD]
+        lines += rows_for(raw, [f"{c}/k{k}/{m}/{qm}" for c in ("500/100", "1000/200", "1500/300") for k in TOP_KS for m in METHODS])
+
+    picks = list(dict.fromkeys([BASELINE] + list(raw.get("answers", {})) +
+                               [f"{c}/k5/sim/title" for c in ("500/100", "1000/200", "1500/300")]))
+    lines += ["", "## 질문별 적중 (○ 적중 / × 놓침)", "",
+              "| # | 질문 | " + " | ".join(f"`{n}`" for n in picks) + " |", "|---|---|" + "---|" * len(picks)]
     for q in raw["questions"]:
-        cells = ["○" if raw["detail"][n][str(q["id"])]["hit"] else "×" for n in names]
+        cells = ["○" if raw["detail"][n][str(q["id"])]["hit"] else "×" for n in picks]
         lines.append(f"| {q['id']} | {raw['titles'][q['item_id']]} — {q['question']} | " + " | ".join(cells) + " |")
 
     if raw.get("answers"):
@@ -191,6 +218,7 @@ def report(raw: dict) -> str:
                 text = r["answer"].replace("~", "\\~").replace("\n", " ")
                 lines.append(f"- `{name}` {'○' if r['ok'] else '×'} — {text}")
             lines.append("")
+    lines += ["", "## 전 조합", "", HEAD] + rows_for(raw, list(S))
     return "\n".join(lines) + "\n"
 
 
@@ -200,7 +228,7 @@ def pick_answer_configs(summary: dict, args: list[str]) -> list[str]:
         return chosen
     # 적중이 가장 많고, 같으면 근거가 짧은 조합 — 그리고 그 조합의 검색 방식만 바꾼 것
     best = max(summary, key=lambda n: (summary[n]["hit"], -summary[n]["chars"]))
-    other = best.rsplit("/", 1)[0] + ("/sim" if best.endswith("/mmr") else "/mmr")
+    other = best.rsplit("/", 1)[0] + ("/plain" if best.endswith("/title") else "/title")   # 검색어 구성만 바꾼 것
     return list(dict.fromkeys([BASELINE, best, other]))
 
 
@@ -221,7 +249,9 @@ def main() -> None:
         print(f"차 {len(docs)}대 · 문서 {sum(len(v) for v in docs.values())}건")
 
         emb = get_embeddings()
-        vectors = emb.embed_documents([q["question"] for q in questions])   # 질문 임베딩은 한 번만
+        texts = {"plain": [q["question"] for q in questions],
+                 "title": [f"{items[q['item_id']]['title']} {q['question']}" for q in questions]}   # rag.graph.search_query 와 같은 규칙
+        vectors = {qm: emb.embed_documents(texts[qm]) for qm in QUERIES}     # 질문 임베딩은 한 번만
         raw = {"n_questions": len(questions), "n_items": len(docs), "n_docs": sum(len(v) for v in docs.values()),
                "questions": questions, "titles": {k: items[k]["title"] for k in docs},
                "chunk_counts": {}, "summary": {}, "detail": {}}
@@ -233,19 +263,21 @@ def main() -> None:
             print(f"  청크 {size}/{overlap}: {n}개")
             for k in TOP_KS:
                 for method in METHODS:
-                    name = f"{size}/{overlap}/k{k}/{method}"
-                    rows = {str(q["id"]): judge(q, search(store, v, q["item_id"], k, method)) for q, v in zip(questions, vectors)}
-                    raw["detail"][name] = rows
-                    raw["summary"][name] = summarize(list(rows.values()))
+                    for qm in QUERIES:
+                        name = f"{size}/{overlap}/k{k}/{method}/{qm}"
+                        rows = {str(q["id"]): judge(q, search(store, v, q["item_id"], k, method))
+                                for q, v in zip(questions, vectors[qm])}
+                        raw["detail"][name] = rows
+                        raw["summary"][name] = summarize(list(rows.values()))
 
         if "--answer" in args:
             raw["answers"] = {}
             for name in pick_answer_configs(raw["summary"], args):
-                size, overlap, k, method = name.split("/")
+                size, overlap, k, method, qm = name.split("/")
                 store = stores[(int(size), int(overlap))]
                 print(f"  답변 생성 — {name}")
                 rows = {}
-                for q, v in zip(questions, vectors):
+                for q, v in zip(questions, vectors[qm]):
                     t0 = time.time()
                     text = answer(items[q["item_id"]], q["question"], search(store, v, q["item_id"], int(k[1:]), method))
                     rows[str(q["id"])] = {"answer": text, "seconds": round(time.time() - t0, 1),
@@ -259,8 +291,11 @@ def main() -> None:
     RAW_PATH.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
     REPORT_PATH.write_text(report(raw), encoding="utf-8")
     print(f"\n결과 저장: {REPORT_PATH.relative_to(config.ROOT_DIR)}")
-    for name, s in raw["summary"].items():
-        print(f"  {name:<20} 적중 {s['hit']}/{s['n']}  자기 문서 {s['own']:.0%}  근거 {s['chars']:,.0f}자")
+    for name in [f"{c}/k5/sim/{qm}" for c in ("500/100", "1000/200", "1500/300") for qm in QUERIES]:
+        s = raw["summary"][name]
+        print(f"  {name:<26} 적중 {s['hit']}/{s['n']}  자기 문서 {s['own']:.0%}  근거 {s['chars']:,.0f}자")
+    for name, rows in raw.get("answers", {}).items():
+        print(f"  답변 {name:<21} 정답 {sum(r['ok'] for r in rows.values())}/{len(rows)}")
 
 
 if __name__ == "__main__":

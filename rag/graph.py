@@ -8,7 +8,7 @@
 노드
     retrieve   ① 선택한 차의 메타 청크 — 검색 없이 ID로 꺼내 항상 [근거 1] 로 넣는다
                ② 질문에 다른 차 이름이 있으면 그 차의 메타 청크도 넣는다 (비교 질문용, 최대 2대)
-               ③ car_docs 에서 선택한 차로 범위를 좁혀(item_id 필터) 의미 검색 — Top-k · 검색 방식은 config
+               ③ car_docs 에서 선택한 차로 범위를 좁혀(item_id 필터) 의미 검색 — Top-k · 검색 방식 · 차 이름 붙이기는 config
                ④ 병합 · 중복 제거 → 근거 번호 부여, 출처 종류(공단 연비 데이터 / 위키백과) 표시
     generate   프롬프트 3 — 근거만으로 답하고 주장마다 [근거 n] 을 붙인다. 근거가 없으면 확인되지 않는다고 답한다.
                답변에서 [근거 n] 을 찾아 실제로 인용된 근거만 used 로 돌려준다.
@@ -91,14 +91,21 @@ def _meta_evidence(item_ids: list[str]) -> list[dict]:
     ]
 
 
-def _doc_evidence(item_id: str, question: str) -> list[dict]:
+def search_query(item: dict, question: str) -> str:
+    """위키 청크 검색에 쓸 문장. 질문에 차 이름이 없으면 같은 차에 묶인 다른 차 문서(아이오닉 5 등)가 더 비슷하게 잡힌다.
+    그래서 설정에 따라 차 이름을 앞에 붙인다. (검색 설정 실험 — evaluation/tune_retrieval.py)"""
+    return f"{item['title']} {question}" if config.QUERY_WITH_TITLE else question
+
+
+def _doc_evidence(item: dict, question: str) -> list[dict]:
     store = get_store(config.DOCS_COLLECTION)
-    where = {"item_id": item_id}
+    where = {"item_id": item["item_id"]}
+    query = search_query(item, question)
     if config.SEARCH_TYPE == "mmr":
         docs = store.max_marginal_relevance_search(
-            question, k=config.TOP_K, fetch_k=config.MMR_FETCH_K, lambda_mult=config.MMR_LAMBDA, filter=where)
+            query, k=config.TOP_K, fetch_k=config.MMR_FETCH_K, lambda_mult=config.MMR_LAMBDA, filter=where)
     else:
-        docs = store.similarity_search(question, k=config.TOP_K, filter=where)
+        docs = store.similarity_search(query, k=config.TOP_K, filter=where)
 
     results = []
     for doc in docs:
@@ -126,7 +133,7 @@ def retrieve(state: RAGState) -> dict:
     ids = [item["item_id"]] + mentioned_items(question, exclude=item["item_id"])
 
     merged, seen_ids, seen_text = [], set(), set()
-    for e in _meta_evidence(ids) + _doc_evidence(item["item_id"], question):
+    for e in _meta_evidence(ids) + _doc_evidence(item, question):
         key = " ".join(e["text"].split())          # 같은 내용이 다른 청크로 두 번 들어오는 경우도 거른다
         if e["chunk_id"] in seen_ids or key in seen_text:
             continue
