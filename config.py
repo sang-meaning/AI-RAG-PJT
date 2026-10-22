@@ -45,12 +45,19 @@ MMR_LAMBDA = 0.5                    # MMR: 1에 가까울수록 유사도, 0에 
 # ── 답변 생성 (프롬프트 3) ───────────────────────────────
 MAX_HISTORY_MESSAGES = 6            # 함께 보낼 이전 대화 수 (user · assistant 각각 1개로 센다)
 # 화면 · 답변 아래에 항상 붙이는 안내. 데이터 시점과 표시연비의 성격을 알린다. (F2012)
-DATA_NOTICE = "연비·사양 수치는 한국에너지공단 2024-11-29 등록 데이터 기준이며, 표시연비는 신차 인증값입니다. 실제 연비는 주행 조건과 차량 상태에 따라 다를 수 있습니다."
+DATA_NOTICE = ("연비·등급은 한국에너지공단 2026-04-24 기준 데이터이며, 연식·CO2·연간 연료비는 2024-11 이전 등록 차량만 있습니다. "
+               "표시연비는 신차 인증값으로, 실제 연비는 주행 조건과 차량 상태에 따라 다를 수 있습니다.")
 
 # ── 공공데이터포털 — 한국에너지공단 자동차 표시연비 목록 조회 서비스 ──
 CAREFF_URL = "https://apis.data.go.kr/B553530/CAREFF/CAREFF_LIST"
 CAREFF_PAGE_SIZE = 100              # 이 API는 한 번에 최대 100건만 돌려준다. (1000을 요청해도 100건)
-CAREFF_RAW_PATH = RAW_DIR / "careff.json"
+CAREFF_RAW_PATH = RAW_DIR / "careff.json"            # API 원본 (2024-11-29 등록)
+
+# ── 공공데이터포털 — 한국에너지공단 자동차 표시연비 정보 (파일데이터, 연 1회 갱신) ──
+# API보다 최신이지만 필드가 적다(연식 · 연료 · CO2 · 연간 연료비 없음). 두 데이터를 합쳐 쓴다. (data_prep/merge_careff.py)
+CAREFF_FILE_PATH = RAW_DIR / "careff_file_20260424.csv"
+CAREFF_FILE_DATE = "2026-04-24"
+CAREFF_MERGED_PATH = RAW_DIR / "careff_merged.json"  # 두 데이터를 같은 형식으로 합친 결과 → build_items 가 읽는다
 
 # ── 한국어 위키백과 (MediaWiki API) ─────────────────────
 WIKI_API_URL = "https://ko.wikipedia.org/w/api.php"
@@ -70,11 +77,26 @@ REQUEST_INTERVAL = 0.3              # 연속 호출 사이 쉬는 시간(초)
 # ── 출처와 이용 조건 (NF2007) ───────────────────────────
 # 화면 · README · 근거 표시에서 같은 문구를 쓰도록 여기 한 곳에 둔다.
 SOURCES = {
+    # 항목 메타데이터 전체(두 데이터를 합친 것)를 가리키는 이름 — 근거 목록 · 항목 텍스트에 쓴다
     "kea_careff": {
         "label": "공단 연비 데이터",       # 근거 목록에 붙는 출처 종류 (F2007 — 항목 메타데이터)
-        "name": "한국에너지공단 자동차 표시연비 목록 조회 서비스",
+        "name": "한국에너지공단 자동차 표시연비 (2026-04 파일 · 2024-11 API)",
+        "provider": "한국에너지공단",
+        "url": "https://www.data.go.kr/data/15083023/fileData.do",
+        "license": "공공데이터포털 이용허락범위 제한 없음",
+    },
+    "kea_careff_api": {
+        "label": "공단 연비 데이터",
+        "name": "한국에너지공단 자동차 표시연비 목록 조회 서비스 (오픈 API)",
         "provider": "한국에너지공단",
         "url": "https://www.data.go.kr/data/15139827/openapi.do",
+        "license": "공공데이터포털 이용허락범위 제한 없음",
+    },
+    "kea_careff_file": {
+        "label": "공단 연비 데이터",
+        "name": "한국에너지공단 자동차 표시연비 정보 (파일데이터, 2026-04-24 기준)",
+        "provider": "한국에너지공단",
+        "url": "https://www.data.go.kr/data/15083023/fileData.do",
         "license": "공공데이터포털 이용허락범위 제한 없음",
     },
     "kowiki": {

@@ -1,9 +1,10 @@
 """CarLab — 근거 기반 자동차 정보 서비스 화면 (UI 영역)
 
 준비 (한 번):
-    python -m data_prep.collect_careff
-    python -m data_prep.build_items
-    python -m store.index_meta
+    python -m data_prep.collect_careff      # 2024 API 수집
+    python -m data_prep.merge_careff        # 2026 파일과 합치기
+    python -m data_prep.build_items         # 모델 단위 항목
+    python -m store.index_meta              # 메타데이터 색인
 
 실행:
     streamlit run app.py
@@ -145,7 +146,9 @@ def show_sidebar(selected: str | None, mode: str) -> None:
     item = get_items()[selected]
     meta = item["meta"]
     st.markdown(f"**{item['title']}** · {item['origin']} {item['body_type']}")
-    st.caption(f"수록 연식 {meta['year_min']}~{meta['year_max']} · 트림 {meta['trim_count']}개")
+    years = f"수록 연식 {meta['year_min']}~{meta['year_max']}" if meta["year_min"] else "연식 정보 없음"
+    new = f" (2026 데이터 추가 {meta['new_trims_2026']}개)" if meta.get("new_trims_2026") else ""
+    st.caption(f"{years} · 트림 {meta['trim_count']}개{new}")
     st.caption(f"동력계: {meta['powertrains']}")
 
     titles = sorted(indexed_titles(selected))

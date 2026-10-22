@@ -134,7 +134,7 @@ def main() -> None:
     if len(items) != total:
         print(f"주의: 받은 건수({len(items)})가 전체 건수({total})와 다릅니다.")
 
-    source = config.SOURCES["kea_careff"]
+    source = config.SOURCES["kea_careff_api"]
     meta = {
         **source,
         "api_url": config.CAREFF_URL,

@@ -2,6 +2,7 @@
 
 준비:
     .env 에  GMS_KEY=발급받은_키
+    python -m data_prep.merge_careff       # 2024 API + 2026 파일 합치기
     python -m data_prep.build_items        # data/items/items.json 이 있어야 한다
 
 실행 (프로젝트 폴더에서):

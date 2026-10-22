@@ -6,7 +6,7 @@ hyundai_aslan,현대,아슬란,국산,세단,^현대$,^아슬란,현대 아슬�
 hyundai_accent,현대,엑센트,국산,세단,^현대$,^엑센트,현대 엑센트
 hyundai_i30,현대,i30,국산,해치백,^현대$,^i30,현대 i30
 hyundai_veloster,현대,벨로스터,국산,해치백,^현대$,^벨로스터,현대 벨로스터
-hyundai_ioniq,현대,아이오닉,국산,해치백,^현대$,^아이오닉(?!\s*[56]),현대 아이오닉
+hyundai_ioniq,현대,아이오닉,국산,해치백,^현대$,^아이오닉(?!\s*[569]),현대 아이오닉
 hyundai_ioniq5,현대,아이오닉 5,국산,SUV,^현대$,^아이오닉\s*5,아이오닉 5
 hyundai_ioniq6,현대,아이오닉 6,국산,세단,^현대$,^아이오닉\s*6,아이오닉 6
 hyundai_kona,현대,코나,국산,SUV,^현대$,^코나,현대 코나
@@ -19,6 +19,8 @@ hyundai_nexo,현대,넥쏘,국산,SUV,^현대$,^넥쏘,현대 넥쏘
 hyundai_staria,현대,스타리아,국산,MPV,^(현대|기아)$,^스타리아,현대 스타리아
 hyundai_grandstarex,현대,그랜드 스타렉스,국산,MPV,^현대$,^그랜드,현대 스타렉스
 hyundai_porter,현대,포터,국산,트럭,^현대$,^포터,현대 포터
+hyundai_ioniq9,현대,아이오닉 9,국산,SUV,^현대$,^아이오닉\s*9,아이오닉 9
+hyundai_st1,현대,ST1,국산,밴,^현대$,ST1,현대 ST1
 genesis_g70,제네시스,G70,국산,세단,^현대$,^G70,제네시스 G70
 genesis_g80,제네시스,G80,국산,세단,^현대$,^G80,제네시스 G80
 genesis_g90,제네시스,G90,국산,세단,^현대$,^G90,제네시스 G90
@@ -45,12 +47,18 @@ kia_ev3,기아,EV3,국산,SUV,^기아$,^EV3,기아 EV3
 kia_ev6,기아,EV6,국산,SUV,^기아$,^EV6,기아 EV6
 kia_ev9,기아,EV9,국산,SUV,^기아$,^EV9,기아 EV9
 kia_bongo,기아,봉고,국산,트럭,^기아$,^봉고,기아 봉고
+kia_ev4,기아,EV4,국산,세단,^기아$,^EV4,기아 EV4
+kia_ev5,기아,EV5,국산,SUV,^기아$,^EV5,기아 EV5
+kia_pv5,기아,PV5,국산,밴,^기아$,^PV5,기아 PV5
+kia_tasman,기아,타스만,국산,픽업,^기아$,^타스만,기아 타스만
 kgm_tivoli,KG모빌리티,티볼리,국산,SUV,^케이지모빌리티$,^티볼리,KGM 티볼리
 kgm_korando,KG모빌리티,코란도,국산,SUV,^케이지모빌리티$,^코란도,KGM 코란도
 kgm_torres,KG모빌리티,토레스,국산,SUV,^케이지모빌리티$,^토레스,KGM 토레스
 kgm_actyon,KG모빌리티,액티언,국산,SUV,^케이지모빌리티$,^액티언,KGM 액티언
 kgm_rexton,KG모빌리티,렉스턴,국산,SUV,^케이지모빌리티$,^(?:렉스턴(?!\s*스포츠)|G4),KGM 렉스턴
 kgm_rextonsports,KG모빌리티,렉스턴 스포츠,국산,픽업,^케이지모빌리티$,^렉스턴\s*스포츠,KGM 렉스턴 스포츠
+kgm_musso,KG모빌리티,무쏘,국산,픽업,^케이지모빌리티$,^무쏘(?!\s*EV),KGM 무쏘
+kgm_musso_ev,KG모빌리티,무쏘 EV,국산,픽업,^케이지모빌리티$,^(?:MUSSO|무쏘)\s*EV,KGM 무쏘 EV
 chevrolet_spark,쉐보레,스파크,국산,해치백,^(한국지엠|GM)$,^스파크,쉐보레 스파크
 chevrolet_trax,쉐보레,트랙스,국산,SUV,^(한국지엠|GM)$,^트랙스,쉐보레 트랙스
 chevrolet_trailblazer,쉐보레,트레일블레이저,국산,SUV,^(한국지엠|GM)$,^트레일블레이저,쉐보레 트레일블레이저
@@ -61,7 +69,7 @@ chevrolet_bolt,쉐보레,볼트 EV,수입,해치백,^(한국지엠|GM)$,^CHEVROL
 chevrolet_tahoe,쉐보레,타호,수입,SUV,^(한국지엠|GM)$,^CHEVROLET TAHOE,쉐보레 타호
 chevrolet_traverse,쉐보레,트래버스,수입,SUV,^(한국지엠|GM)$,^CHEVROLET TRAVERSE,쉐보레 트래버스
 chevrolet_camaro,쉐보레,카마로,수입,쿠페,^(한국지엠|GM)$,^(?:카마로|CHEVROLET CAMARO),쉐보레 카마로
-cadillac_escalade,캐딜락,에스컬레이드,수입,SUV,^(한국지엠|GM)$,^캐딜락\s*ESCALADE|^캐딜락\s*Escalade,캐딜락 에스컬레이드
+cadillac_escalade,캐딜락,에스컬레이드,수입,SUV,^(한국지엠|GM)$,^(?:캐딜락|Cadillac)\s*(?:ESCALADE|Escalade),캐딜락 에스컬레이드
 cadillac_ct6,캐딜락,CT6,수입,세단,^(한국지엠|GM)$,^캐딜락\s*CT6,캐딜락 CT6
 cadillac_ct5,캐딜락,CT5,수입,세단,^(한국지엠|GM)$,^캐딜락\s*CT5,캐딜락 CT5
 cadillac_xt5,캐딜락,XT5,수입,SUV,^(한국지엠|GM)$,^캐딜락\s*XT5,캐딜락 XT5
@@ -70,6 +78,8 @@ renault_qm6,르노코리아,QM6,국산,SUV,^르노코리아,^QM6,르노 QM6
 renault_sm6,르노코리아,SM6,국산,세단,^르노코리아,^SM6,르노 SM6
 renault_arkana,르노코리아,아르카나(XM3),국산,SUV,^르노코리아,^(?:XM3|ARKANA),르노 아르카나
 renault_koleos,르노코리아,그랑 콜레오스,국산,SUV,^르노코리아,^콜레오스,르노 그랑 콜레오스
+renault_scenic,르노코리아,세닉 E-테크,수입,SUV,^르노코리아,^SCENIC,르노 세닉 E-테크
+renault_filante,르노코리아,필랑트,국산,SUV,^르노코리아,^FILANTE,르노 필랑트
 tesla_model3,테슬라,모델 3,수입,세단,^테슬라,^Model 3\b,테슬라 모델 3
 tesla_models,테슬라,모델 S,수입,세단,^테슬라,^Model S\b,테슬라 모델 S
 tesla_modelx,테슬라,모델 X,수입,SUV,^테슬라,^Model X\b,테슬라 모델 X
@@ -92,13 +102,15 @@ honda_crv,혼다,CR-V,수입,SUV,^혼다$,^CR-V,혼다 CR-V
 honda_accord,혼다,어코드,수입,세단,^혼다$,^ACCORD,혼다 어코드
 honda_odyssey,혼다,오딧세이,수입,MPV,^혼다$,^ODYSSEY,혼다 오딧세이
 honda_pilot,혼다,파일럿,수입,SUV,^혼다$,^PILOT,혼다 파일럿
-volvo_xc40,볼보,XC40,수입,SUV,^볼보$,^볼보 XC40,볼보 XC40
+volvo_xc40,볼보,XC40,수입,SUV,^볼보$,^볼보 (?:XC40|EX40),볼보 XC40
 volvo_xc60,볼보,XC60,수입,SUV,^볼보$,^볼보 XC60,볼보 XC60
 volvo_xc90,볼보,XC90,수입,SUV,^볼보$,^볼보 XC90,볼보 XC90
 volvo_s60,볼보,S60,수입,세단,^볼보$,^볼보 S60,볼보 S60
 volvo_s90,볼보,S90,수입,세단,^볼보$,^볼보 S90,볼보 S90
 volvo_v90,볼보,V90,수입,왜건,^볼보$,^볼보 V90,볼보 V90
-polestar_2,폴스타,폴스타 2,수입,세단,^폴스타$,^Polestar,폴스타 2
+volvo_ex30,볼보,EX30,수입,SUV,^볼보$,^볼보 EX30,볼보 EX30
+polestar_2,폴스타,폴스타 2,수입,세단,^폴스타$,^Polestar\s*2,폴스타 2
+polestar_4,폴스타,폴스타 4,수입,SUV,^폴스타$,^Polestar\s*4,폴스타 4
 vw_tiguan,폭스바겐,티구안,수입,SUV,^폭스바겐$,^Tiguan,폭스바겐 티구안
 vw_golf,폭스바겐,골프,수입,해치백,^폭스바겐$,^Golf,폭스바겐 골프
 vw_arteon,폭스바겐,아테온,수입,세단,^폭스바겐$,^Arteon,폭스바겐 아테온
@@ -127,7 +139,7 @@ peugeot_508,푸조,508,수입,세단,^PSA,^Peugeot (?:New )?e?-?508(?!\d),푸조
 peugeot_5008,푸조,5008,수입,SUV,^PSA,^Peugeot (?:New )?e?-?5008(?!\d),푸조 5008
 ds_ds7,DS,DS 7,수입,SUV,^PSA,^DS7,시트로엥 DS 7
 mini_countryman,MINI,컨트리맨,수입,SUV,^(MINI|BMW)$,^MINI.*Countryman,미니 컨트리맨
-mini_hatch,MINI,MINI 해치·클럽맨,수입,해치백,^(MINI|BMW)$,^MINI(?!.*Countryman),미니 (BMW)
+mini_hatch,MINI,MINI 해치·클럽맨,수입,해치백,^(MINI|BMW)$,^MINI(?!.*(?:Countryman|Aceman)),미니 (BMW)
 lr_rangerover,랜드로버,레인지로버,수입,SUV,^랜드로버$,^(?:더 뉴 )?레인지로버(?!\s*(?:벨라|이보크|스포츠)),랜드로버 레인지 로버
 lr_rrsport,랜드로버,레인지로버 스포츠,수입,SUV,^랜드로버$,^(?:더 뉴 )?레인지로버\s*스포츠,랜드로버 레인지 로버 스포츠
 lr_evoque,랜드로버,레인지로버 이보크,수입,SUV,^랜드로버$,레인지로버\s*이보크,랜드로버 레인지 로버 이보크
@@ -148,9 +160,10 @@ audi_q8,아우디,Q8,수입,SUV,^아우디$,^(?:Q|SQ|RS\s?Q)8(?!\d)(?!\s*e-tron)
 audi_q4etron,아우디,Q4 e-tron,수입,SUV,^아우디$,^Q4,아우디 Q4 e-트론
 audi_etron,아우디,e-tron,수입,SUV,^아우디$,^(?:e-tron(?!\s*GT)|Q8\s*e-tron),아우디 e-트론
 audi_etrongt,아우디,e-tron GT,수입,세단,^아우디$,^RS\s?e-tron GT|^e-tron GT,아우디 e-트론 GT
+audi_q6etron,아우디,Q6 e-tron,수입,SUV,^아우디$,^S?Q6,아우디 Q6 e-트론
 porsche_911,포르쉐,911,수입,쿠페,^포르쉐$,^911,포르쉐 911
-porsche_boxster,포르쉐,718 박스터,수입,컨버터블,^포르쉐$,^718\s*박스터,포르쉐 박스터
-porsche_cayman,포르쉐,718 카이맨,수입,쿠페,^포르쉐$,^718\s*카이맨,포르쉐 카이맨
+porsche_boxster,포르쉐,718 박스터,수입,컨버터블,^포르쉐$,^(?:718\s*)?박스터,포르쉐 박스터
+porsche_cayman,포르쉐,718 카이맨,수입,쿠페,^포르쉐$,^(?:718\s*)?카이맨,포르쉐 카이맨
 porsche_cayenne,포르쉐,카이엔,수입,SUV,^포르쉐$,^카이엔,포르쉐 카이엔
 porsche_macan,포르쉐,마칸,수입,SUV,^포르쉐$,^마칸,포르쉐 마칸
 porsche_panamera,포르쉐,파나메라,수입,세단,^포르쉐$,^파나메라,포르쉐 파나메라
