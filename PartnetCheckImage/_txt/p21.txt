@@ -1,0 +1,9 @@
+$ git ls-files | grep env
+.env.example
+"SelfCheckImage/21_env\354\240\234\354\231\270.png"
+
+$ git check-ignore -v .env
+.gitignore:2:.env	.env
+
+$ git grep -I -l -F "$GMS_KEY 값" ; echo "검색 끝"   # .env 의 키 값으로 저장소 전체 검색 (키는 출력하지 않음)
+검색 끝 (위에 파일명이 없으면 키 없음)
