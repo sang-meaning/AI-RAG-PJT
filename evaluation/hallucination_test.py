@@ -3,6 +3,8 @@
     python -m evaluation.hallucination_test             # 100문항 (중간에 끊겨도 다시 실행하면 이어서)
     python -m evaluation.hallucination_test --limit 5   # 앞 5문항만 (동작 확인용)
     python -m evaluation.hallucination_test --report    # LLM 호출 없이 저장된 답으로 표만 다시 만든다
+    python -m evaluation.hallucination_test --run 2     # 같은 100문항을 한 번 더 (2회차 · 3회차 …) — 실행마다 답이 달라지는 폭을 본다
+                                                        # 리포트에 회차별 결과와 평균 ± 표준편차가 함께 나온다
     결과: evaluation/results/hallucination.md · .json
 
 문항 — 공단 데이터(data/items/items.json)에서 코드로 만든다. 사람 · LLM이 정답을 고르지 않는다. (seed 고정)
@@ -220,14 +222,55 @@ def report(questions: list[dict], saved: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def run_path(n: int) -> Path:
+    """1회차는 hallucination.json, 2회차부터 hallucination_run2.json …"""
+    return RAW_PATH if n == 1 else RAW_PATH.with_name(f"hallucination_run{n}.json")
+
+
+def repeat_section(questions: list[dict]) -> str:
+    """저장된 회차가 2개 이상이면 회차별 결과와 평균 ± 표준편차."""
+    runs = []
+    n = 1
+    while run_path(n).exists():
+        saved = json.loads(run_path(n).read_text(encoding="utf-8"))
+        done = [q for q in questions if str(q["id"]) in saved]
+        if len(done) == len(questions):
+            p = [judge(q, saved[str(q["id"])]["plain"]) for q in done]
+            r = [judge(q, saved[str(q["id"])]["rag"]) for q in done]
+            hallu = [i for i, v in enumerate(p) if v == "할루시네이션"]
+            fixed = sum(r[i] == "정답" for i in hallu)
+            runs.append({"n": n, "p_ok": p.count("정답"), "p_h": len(hallu), "r_ok": r.count("정답"),
+                         "r_h": r.count("할루시네이션"), "fixed": fixed, "rate": fixed / len(hallu) if hallu else 0})
+        n += 1
+    if len(runs) < 2:
+        return ""
+
+    def ms(key: str, as_pct: bool = False) -> str:
+        vals = [x[key] for x in runs]
+        mean = sum(vals) / len(vals)
+        sd = (sum((v - mean) ** 2 for v in vals) / (len(vals) - 1)) ** 0.5
+        return f"{mean:.1%} ± {sd:.1%}" if as_pct else f"{mean:.1f} ± {sd:.1f}"
+
+    lines = ["", f"## 반복 실행 ({len(runs)}회) — 같은 100문항", "",
+             "| 회차 | LLM만 정답 | LLM만 할루시네이션 | RAG 정답 | RAG 할루시네이션 | 할루시네이션 해결 |", "|---|---|---|---|---|---|"]
+    for x in runs:
+        lines.append(f"| {x['n']} | {x['p_ok']} | {x['p_h']} | {x['r_ok']} | {x['r_h']} | {x['fixed']}/{x['p_h']} ({x['rate']:.0%}) |")
+    lines.append(f"| **평균 ± 표준편차** | {ms('p_ok')} | {ms('p_h')} | {ms('r_ok')} | {ms('r_h')} | {ms('rate', True)} |")
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     from dotenv import load_dotenv
 
     from store.vectorstore import MissingKeyError
 
+    global RAW_PATH
     load_dotenv()
     args = sys.argv[1:]
     limit = int(args[args.index("--limit") + 1]) if "--limit" in args else None
+    run_no = int(args[args.index("--run") + 1]) if "--run" in args else 1
+    first_path = RAW_PATH
+    RAW_PATH = run_path(run_no)
     questions = make_questions()
     RAW_PATH.parent.mkdir(parents=True, exist_ok=True)
     saved = json.loads(RAW_PATH.read_text(encoding="utf-8")) if RAW_PATH.exists() else {}
@@ -237,11 +280,13 @@ def main() -> None:
             saved = run(questions, saved, limit)
         except (MissingKeyError, RuntimeError) as e:
             sys.exit(str(e))
-    REPORT_PATH.write_text(report(questions, saved), encoding="utf-8")
+    first = json.loads(first_path.read_text(encoding="utf-8")) if first_path.exists() else saved
+    RAW_PATH = first_path                       # run_path() 의 기준을 1회차 파일로 되돌린다
+    REPORT_PATH.write_text(report(questions, first) + repeat_section(questions), encoding="utf-8")
     done = [q for q in questions if str(q["id"]) in saved]
     hallu = [q for q in done if judge(q, saved[str(q["id"])]["plain"]) == "할루시네이션"]
     fixed = [q for q in hallu if judge(q, saved[str(q["id"])]["rag"]) == "정답"]
-    print(f"\n결과 저장: {REPORT_PATH.relative_to(config.ROOT_DIR)}  ({len(done)}/{len(questions)}문항)")
+    print(f"\n{run_no}회차 결과 · 리포트 저장: {REPORT_PATH.relative_to(config.ROOT_DIR)}  ({len(done)}/{len(questions)}문항)")
     for v in VERDICTS:
         p = sum(judge(q, saved[str(q['id'])]['plain']) == v for q in done)
         r = sum(judge(q, saved[str(q['id'])]['rag']) == v for q in done)
